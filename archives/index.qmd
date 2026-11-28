@@ -13,10 +13,6 @@ resources:
 
 ~~~{=html}
 <style>
-body:has(#epcl-archive),
-body:has(#epcl-archive) :is(#quarto-content, main.content, .page-columns, #quarto-margin-sidebar, .nav-footer) {
-  background: #faf5e9 !important;
-}
 body:has(#epcl-archive) :is(#title-block-header, .quarto-title-block, #quarto-document-content > h1.title, #quarto-document-content > header:has(h1.title)) {
   display: none !important;
 }
@@ -25,13 +21,10 @@ body:has(#epcl-archive) :is(#title-block-header, .quarto-title-block, #quarto-do
   --archive-muted: #514537;
   --archive-accent: #743522;
   --archive-border: #b39b79;
-  --archive-paper: #faf5e9;
-  --archive-tint: #f0e5d0;
   max-width: 66rem;
   margin-inline: auto;
   padding: clamp(.85rem, 3vw, 2rem);
   color: var(--archive-ink);
-  background: var(--archive-paper);
   font-size: 1.08rem;
   line-height: 1.6;
 }
@@ -112,7 +105,7 @@ body:has(#epcl-archive) :is(#title-block-header, .quarto-title-block, #quarto-do
 #epcl-results { list-style: none; padding: 0; margin: 0; }
 .epcl-result { border-top: 1px solid var(--archive-border); padding: 1rem 0; overflow-wrap: anywhere; }
 .epcl-result h3 { font-size: 1.15rem; margin: 0; color: inherit; }
-.epcl-excerpt { max-width: 67ch; padding: .6rem .8rem; background: var(--archive-tint); border-inline-start: 3px solid var(--archive-border); }
+.epcl-excerpt { max-width: 67ch; padding: .6rem .8rem; border-inline-start: 3px solid var(--archive-border); }
 .epcl-excerpt mark { background: #ffdf88; color: #241a0b; font-weight: 750; padding: .03em .08em; }
 .epcl-result-links { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
 .epcl-result-links a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -134,7 +127,7 @@ body:has(#epcl-archive) :is(#title-block-header, .quarto-title-block, #quarto-do
 <header class="epcl-hero">
   <h1>EPCL Archives</h1>
   <img class="epcl-masthead-book" src="open-book.png" alt="">
-  <p class="epcl-intro">Find a piece of El Paso you didn’t know.</p>
+  <p class="epcl-intro">Find a piece of El Paso you never knew.</p>
 </header>
 
 <div class="epcl-layout">
