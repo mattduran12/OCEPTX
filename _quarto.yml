@@ -14,15 +14,18 @@ website:
     search: false
 
     left:
+      - text: "Home"
+        href: index.html
+
+      - text: "Archives"
+        href: archives/index.qmd
+
       - text: "Research"
         menu:
           - text: "Impaired Driving"
             href: dwi_home.html
           - text: "Animal Cruelty"
             href: report_animal_cruelty.pdf
-
-      - text: "Publications"
-        href: EPCL_JOURNALS/publications.qmd
 
       - text: "Data & Tools"
         menu:
@@ -31,15 +34,15 @@ website:
           - text: "Traffic Data Analysis"
             href: police_stops_tool.qmd
 
-      - text: "Initiatives"
-        menu:
-          - text: "Public Safety Science Awards"
-            href: award_announcement.qmd
+      - text: "Publications"
+        href: EPCL_JOURNALS/publications.qmd
 
       - text: "About"
         menu:
           - text: "About EPCL"
             href: about.qmd
+          - text: "Public Safety Science Awards"
+            href: award_announcement.qmd
           - text: "Contact"
             href: contact.html
 

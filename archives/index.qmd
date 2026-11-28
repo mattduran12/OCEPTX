@@ -1,0 +1,489 @@
+---
+title: "EPCL Archives"
+aliases:
+  - /archive/index.html
+title-block-style: none
+toc: false
+page-layout: full
+resources:
+  - search-index.json
+  - open-book.png
+  - "pdfs/*.pdf"
+---
+
+~~~{=html}
+<style>
+body:has(#epcl-archive),
+body:has(#epcl-archive) :is(#quarto-content, main.content, .page-columns, #quarto-margin-sidebar, .nav-footer) {
+  background: #faf5e9 !important;
+}
+body:has(#epcl-archive) :is(#title-block-header, .quarto-title-block, #quarto-document-content > h1.title, #quarto-document-content > header:has(h1.title)) {
+  display: none !important;
+}
+#epcl-archive {
+  --archive-ink: #2b241a;
+  --archive-muted: #514537;
+  --archive-accent: #743522;
+  --archive-border: #b39b79;
+  --archive-paper: #faf5e9;
+  --archive-tint: #f0e5d0;
+  max-width: 66rem;
+  margin-inline: auto;
+  padding: clamp(.85rem, 3vw, 2rem);
+  color: var(--archive-ink);
+  background: var(--archive-paper);
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+#epcl-archive a { color: var(--archive-accent); text-decoration: underline; text-underline-offset: .18em; }
+#epcl-archive :focus-visible { outline: 3px solid #235875; outline-offset: 4px; }
+#epcl-archive h2 { margin-top: 0; color: inherit; }
+#epcl-archive p { margin: .5rem 0 .9rem; }
+.epcl-hero {
+  padding: clamp(1.25rem, 5vw, 3rem) 0;
+  border-block: 4px double var(--archive-border);
+  margin-bottom: 1.75rem;
+  text-align: center;
+}
+#epcl-archive .epcl-hero h1 {
+  margin: 0;
+  color: var(--archive-ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  line-height: 1.05;
+}
+.epcl-masthead-book {
+  display: block;
+  width: 30%;
+  height: auto;
+  margin: 1rem auto .5rem;
+}
+#epcl-archive .epcl-intro {
+  max-width: 52ch;
+  margin: .85rem auto 0;
+  color: var(--archive-muted);
+  font-size: 1.14rem;
+}
+#epcl-archive h2, #epcl-archive h3 {
+  font-family: Georgia, "Times New Roman", serif;
+}
+.epcl-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(12rem, 16rem); gap: clamp(1.25rem, 4vw, 3rem); align-items: start; }
+.epcl-layout > * { min-width: 0; }
+.epcl-controls button[type="reset"] { background: white; color: var(--archive-accent); }
+.epcl-controls [hidden] { display: none; }
+#epcl-search-status:empty { display: none; }
+#epcl-search-status.is-searching::before {
+  content: "";
+  display: inline-block;
+  width: 1.4em;
+  height: .9em;
+  margin-right: .55rem;
+  vertical-align: -.08em;
+  background:
+    radial-gradient(circle, var(--archive-accent) 52%, transparent 58%) left center / 33% 65% no-repeat,
+    radial-gradient(circle, var(--archive-accent) 52%, transparent 58%) center / 33% 65% no-repeat,
+    radial-gradient(circle, var(--archive-accent) 52%, transparent 58%) right center / 33% 65% no-repeat;
+  animation: epcl-search-wave 1.15s ease-in-out infinite;
+}
+@keyframes epcl-search-wave {
+  0%, 100% { background-position: left 50%, center 50%, right 50%; }
+  18% { background-position: left 0%, center 50%, right 50%; }
+  35% { background-position: left 50%, center 0%, right 50%; }
+  52% { background-position: left 50%, center 50%, right 0%; }
+  70% { background-position: left 50%, center 50%, right 50%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #epcl-search-status.is-searching::before { animation: none; }
+}
+.epcl-search-section { margin-block: 0 1.5rem; }
+#epcl-search label { display: block; font-weight: 700; margin-bottom: .4rem; }
+.epcl-controls { display: flex; flex-wrap: wrap; gap: .6rem; }
+.epcl-controls input, .epcl-controls button { min-height: 48px; border: 1px solid var(--archive-border); border-radius: .12rem; padding: .55rem .8rem; font: inherit; }
+.epcl-controls input { flex: 1 1 16rem; min-width: 0; background: white; color: #2b241a; }
+.epcl-controls button { background: var(--archive-accent); color: white; font-weight: 700; cursor: pointer; }
+#epcl-archive summary { cursor: pointer; padding-block: .5rem; min-height: 44px; font-weight: 650; }
+.epcl-note, .epcl-meta { color: var(--archive-muted); }
+#epcl-results button {
+  min-height: 44px; padding: .4rem .75rem; margin-top: .75rem;
+  border: 1px solid var(--archive-accent); border-radius: .12rem;
+  background: white; color: var(--archive-accent); font: inherit; cursor: pointer;
+}
+#epcl-results { list-style: none; padding: 0; margin: 0; }
+.epcl-result { border-top: 1px solid var(--archive-border); padding: 1rem 0; overflow-wrap: anywhere; }
+.epcl-result h3 { font-size: 1.15rem; margin: 0; color: inherit; }
+.epcl-excerpt { max-width: 67ch; padding: .6rem .8rem; background: var(--archive-tint); border-inline-start: 3px solid var(--archive-border); }
+.epcl-excerpt mark { background: #ffdf88; color: #241a0b; font-weight: 750; padding: .03em .08em; }
+.epcl-result-links { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+.epcl-result-links a { display: inline-flex; align-items: center; min-height: 44px; }
+#epcl-browse { margin-block: 0 1.5rem; }
+#epcl-browse .epcl-agency { border-bottom: 1px solid var(--archive-border); padding-block: .25rem; }
+#epcl-browse li { margin-bottom: .55rem; }
+#epcl-ideas { padding: 1rem 0; background: transparent; border-block: 1px solid var(--archive-border); font-size: 1rem; }
+#epcl-ideas h2 { font-size: 1.13rem; }
+#epcl-ideas p:last-child { margin-bottom: 0; padding-top: .55rem; border-top: 1px solid var(--archive-border); }
+#epcl-search-status { font-weight: 700; }
+#epcl-ideas { margin: 3rem 0 1.5rem; }
+@media (max-width: 49rem) {
+  .epcl-layout { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+  #epcl-ideas { margin-top: 0; }
+@media (max-width: 34rem) { .epcl-controls input { flex-basis: 100%; } }
+</style>
+
+<div id="epcl-archive">
+<header class="epcl-hero">
+  <h1>EPCL Archives</h1>
+  <img class="epcl-masthead-book" src="open-book.png" alt="">
+  <p class="epcl-intro">Find a piece of El Paso you didn’t know.</p>
+</header>
+
+<div class="epcl-layout">
+<div>
+<section class="epcl-search-section" aria-labelledby="epcl-search-heading">
+  <h2 id="epcl-search-heading">Search the archive</h2>
+  <form id="epcl-search" role="search" aria-labelledby="epcl-search-heading">
+    <label for="epcl-query">Search report titles and text</label>
+    <div class="epcl-controls">
+      <input id="epcl-query" type="search" name="q" maxlength="250">
+      <button type="submit">Search</button>
+      <button id="epcl-clear" type="reset" hidden>Clear</button>
+    </div>
+  </form>
+  <p class="epcl-note">Some older scans may be missing from full-text search.</p>
+  <noscript><p>Search requires JavaScript. You can still browse by source.</p></noscript>
+  <p id="epcl-search-status" role="status" aria-atomic="true"></p>
+  <ul id="epcl-results" aria-label="Search results"></ul>
+</section>
+
+<section id="epcl-browse" aria-labelledby="epcl-browse-heading">
+<h2 id="epcl-browse-heading">Browse by source</h2>
+~~~
+
+{{< include _agency-list.qmd >}}
+
+~~~{=html}
+</section>
+</div>
+
+<aside id="epcl-ideas" aria-labelledby="epcl-ideas-heading">
+  <h2 id="epcl-ideas-heading">Tell a story from El Paso’s history</h2>
+  <p id="epcl-ideas-text">Use an old report to tell the story of a local program, a change in policy, or a moment your community remembers. Submit a short proposal for an article you’d like to write and publish with <a href="https://www.epcrimelab.org/EPCL_JOURNALS/publications.html">EPCL Publications</a>.</p>
+  <p><a href="https://docs.google.com/forms/d/e/1FAIpQLSefc0Fy2rVGgZH_OX3NvJeYGb3dJ68T1DZ4zweDDfSuQ4w1Sw/viewform">Submit an article proposal</a></p>
+</aside>
+</div>
+</div>
+
+<script>
+(() => {
+  const prompts = [
+    ["Tell a story from El Paso’s history", "Use an old report to tell the story of a local program, a change in policy, or a moment your community remembers. Submit a short proposal for an article you’d like to write and publish with EPCL Publications."],
+    ["Share what experience taught you", "Has a report reminded you of a change you saw at work or in your neighborhood? Write about what happened, what you learned, and what El Paso could take from it today. Send EPCL Publications a short proposal for the article you’d like to write and publish."]
+  ];
+  const promptStorageKey = "epcl-archive-next-prompt";
+  let promptIndex = Math.floor(Math.random() * prompts.length);
+  try {
+    const next = sessionStorage.getItem(promptStorageKey);
+    if (next === "0" || next === "1") promptIndex = Number(next);
+    sessionStorage.setItem(promptStorageKey, String((promptIndex + 1) % prompts.length));
+  } catch {
+    // A randomly chosen prompt still works when session storage is unavailable.
+  }
+  const [promptHeading, promptText] = prompts[promptIndex];
+  const promptBody = document.getElementById("epcl-ideas-text");
+  const publicationsLink = promptBody.querySelector("a");
+  const [beforeLink, afterLink] = promptText.split(publicationsLink.textContent);
+  document.getElementById("epcl-ideas-heading").textContent = promptHeading;
+  promptBody.replaceChildren(beforeLink, publicationsLink, afterLink);
+
+  const form = document.getElementById("epcl-search");
+  const input = document.getElementById("epcl-query");
+  const status = document.getElementById("epcl-search-status");
+  const results = document.getElementById("epcl-results");
+  const indexUrl = new URL("search-index.json", location.href);
+
+  const normalize = (text) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+  const words = (text) => [...text.matchAll(/[\p{L}\p{N}][\p{L}\p{N}\p{M}]*/gu)]
+    .map((match) => ({ value: normalize(match[0]), start: match.index,
+      end: match.index + match[0].length }));
+  const values = (text) => words(text).map((word) => word.value);
+
+  function parse(query) {
+    const tokens = [];
+    const lexer = /\s+|"[^"]*"|[()]|[^"\s()]+|"/gu;
+    for (const [part] of query.matchAll(lexer)) {
+      if (!part.trim()) continue;
+      if (part === '"') throw new Error("Close the quotation marks and try again.");
+      if (/^(AND|OR|NOT|\(|\))$/.test(part)) {
+        tokens.push({ type: part });
+      } else {
+        const terms = values(part);
+        if (!terms.length) continue;
+        if (part.startsWith('"') || terms.length === 1) {
+          tokens.push({ type: "term", terms });
+        } else {
+          for (const term of terms) tokens.push({ type: "term", terms: [term] });
+        }
+      }
+    }
+    let at = 0;
+    const peek = () => tokens[at]?.type;
+    const take = (type) => peek() === type && (++at > 0);
+    const invalid = () => new Error("Check your operators and parentheses. Try (crisis OR outreach) AND response.");
+    function unary() {
+      if (take("NOT")) return { type: "NOT", child: unary() };
+      if (take("(")) {
+        const node = either();
+        if (!take(")")) throw invalid();
+        return node;
+      }
+      if (peek() === "term") return tokens[at++];
+      throw invalid();
+    }
+    function both() {
+      let node = unary();
+      while (take("AND") || ["term", "NOT", "("].includes(peek())) {
+        node = { type: "AND", left: node, right: unary() };
+      }
+      return node;
+    }
+    function either() {
+      let node = both();
+      while (take("OR")) node = { type: "OR", left: node, right: both() };
+      return node;
+    }
+    if (!tokens.length) throw new Error("Enter a word or phrase to search.");
+    const tree = either();
+    if (at !== tokens.length) throw invalid();
+    return tree;
+  }
+
+  function findPhrase(haystack, phrase, start = 0) {
+    for (let i = start; i <= haystack.length - phrase.length; i++) {
+      if (phrase.every((term, j) => term === haystack[i + j])) return i;
+    }
+    return -1;
+  }
+
+  // Return positive terms from successful branches so excluded terms stay unmarked.
+  function evaluate(node, contains) {
+    if (node.type === "term") return contains(node.terms) ? [node.terms] : null;
+    if (node.type === "NOT") return evaluate(node.child, contains) === null ? [] : null;
+    const left = evaluate(node.left, contains);
+    if (node.type === "AND" && left === null) return null;
+    const right = evaluate(node.right, contains);
+    if (node.type === "AND" && right === null) return null;
+    return left === null && right === null ? null : [...(left || []), ...(right || [])];
+  }
+
+  function makeExcerpt(text, tokens, pageWords, phrases) {
+    const spans = [];
+    for (const phrase of phrases) {
+      let start = 0;
+      while ((start = findPhrase(pageWords, phrase, start)) !== -1) {
+        spans.push([tokens[start].start, tokens[start + phrase.length - 1].end]);
+        start += phrase.length;
+      }
+    }
+    if (!spans.length) return null;
+    spans.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
+    const first = spans[0];
+    let start = Math.max(0, first[0] - 42);
+    if (start > 0) {
+      const boundary = text.indexOf(" ", start);
+      if (boundary >= 0 && boundary < first[0]) start = boundary + 1;
+    }
+    const limit = Math.min(text.length, Math.max(start + 235, first[1]));
+    const boundary = text.lastIndexOf(" ", limit);
+    const end = limit < text.length && boundary >= first[1] ? boundary : limit;
+    const merged = [];
+    for (const span of spans) {
+      if (span[0] >= end) break;
+      const last = merged[merged.length - 1];
+      if (last && span[0] < last[1]) last[1] = Math.max(last[1], span[1]);
+      else merged.push(span);
+    }
+    const excerpt = document.createElement("p");
+    excerpt.className = "epcl-excerpt";
+    if (start) excerpt.append("…");
+    let offset = start;
+    for (const [from, to] of merged) {
+      const mark = document.createElement("mark");
+      mark.textContent = text.slice(from, Math.min(to, end));
+      excerpt.append(text.slice(offset, from), mark);
+      offset = Math.min(to, end);
+    }
+    excerpt.append(text.slice(offset, end));
+    if (end < text.length) excerpt.append("…");
+    return excerpt;
+  }
+
+  let pendingIndex;
+  function loadIndex() {
+    if (!pendingIndex) {
+      pendingIndex = fetch(indexUrl).then(async (response) => {
+        if (!response.ok) throw new Error("Index unavailable");
+        const { reports, pages } = await response.json();
+        const byId = new Map(reports.map((report) => [report.report_id, {
+          ...report,
+          heading: [report.title, report.agency].map((value) => values(value || "")),
+          fields: [report.title, report.agency, report.reporting_year, report.document_type,
+            report.description, report.keywords, report.language, report.author].map((value) => values(value || "")),
+          pages: []
+        }]));
+        for (const page of pages) byId.get(page.report_id)?.pages.push(page);
+        return [...byId.values()];
+      }).catch((error) => {
+        pendingIndex = undefined;
+        throw error;
+      });
+    }
+    return pendingIndex;
+  }
+
+  function search(reports, tree) {
+    const matches = [];
+    for (const report of reports) {
+      const metadata = new Map();
+      function inDetails(phrase) {
+        const key = phrase.join(" ");
+        if (!metadata.has(key)) {
+          metadata.set(key, report.fields.some((field) => findPhrase(field, phrase) !== -1));
+        }
+        return metadata.get(key);
+      }
+      let best;
+      for (const page of report.pages.length ? report.pages : [null]) {
+        const tokens = page ? words(page.text) : [];
+        const pageWords = tokens.map((word) => word.value);
+        const inPage = (phrase) => findPhrase(pageWords, phrase) !== -1;
+        const hit = evaluate(tree, (phrase) => inDetails(phrase) || inPage(phrase));
+        if (hit === null) continue;
+        const phrases = [...new Map(hit.map((phrase) => [phrase.join(" "), phrase])).values()];
+        const onPage = phrases.filter(inPage);
+        const score = phrases.reduce((total, phrase) => total +
+          (report.heading.some((field) => findPhrase(field, phrase) !== -1) ? 6 : 0) +
+          (inDetails(phrase) ? 2 : 0), 0) +
+          onPage.reduce((total, phrase) => total + phrase.length, 0);
+        if (!best || score > best.score) {
+          best = { report, page, tokens, pageWords, phrases: onPage, score };
+        }
+      }
+      if (best) matches.push(best);
+    }
+    return matches.sort((a, b) => b.score - a.score ||
+      (b.report.reporting_year || "").localeCompare(a.report.reporting_year || "") ||
+      a.report.title.localeCompare(b.report.title));
+  }
+
+  function link(parent, text, href, pageNumber) {
+    if (!href) return;
+    const url = new URL(href, indexUrl);
+    if (!["https:", "http:"].includes(url.protocol)) return;
+    if (pageNumber) url.hash = "page=" + pageNumber;
+    const anchor = document.createElement("a");
+    anchor.href = url.href;
+    anchor.textContent = text;
+    parent.append(anchor);
+  }
+
+  function render({ report, page, tokens, pageWords, phrases }) {
+    const item = document.createElement("li");
+    item.className = "epcl-result";
+    const heading = document.createElement("h3");
+    heading.textContent = report.title;
+    const excerpt = page && makeExcerpt(page.text, tokens, pageWords, phrases);
+    const pageNumber = excerpt ? page.pdf_page : null;
+    const info = document.createElement("p");
+    info.className = "epcl-meta";
+    info.textContent = [report.author, report.agency, report.reporting_year, report.document_type,
+      pageNumber && "PDF page " + pageNumber].filter(Boolean).join(" · ");
+    item.append(heading, info);
+    if (excerpt) item.append(excerpt);
+    const links = document.createElement("div");
+    links.className = "epcl-result-links";
+    if (report.pdf_url) {
+      link(links, pageNumber ? "Open PDF at page " + pageNumber : "Open PDF", report.pdf_url, pageNumber);
+    }
+    link(links, "Report source", report.source_url);
+    item.append(links);
+    return item;
+  }
+
+  const clear = document.getElementById("epcl-clear");
+  let searchVersion = 0;
+
+  function resetResults() {
+    searchVersion++;
+    results.replaceChildren();
+    status.textContent = "";
+    status.classList.remove("is-searching");
+  }
+
+  input.addEventListener("input", () => {
+    clear.hidden = !input.value;
+    if (!input.value.trim()) resetResults();
+  });
+
+  form.addEventListener("reset", (event) => {
+    event.preventDefault();
+    input.value = "";
+    clear.hidden = true;
+    resetResults();
+    input.focus();
+  });
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    resetResults();
+    if (!input.value.trim()) return;
+    const version = searchVersion;
+    let tree;
+    try {
+      tree = parse(input.value);
+    } catch (error) {
+      status.textContent = error.message;
+      return;
+    }
+    status.classList.add("is-searching");
+    status.textContent = "Searching…";
+    try {
+      // Let the loading indicator show briefly without holding up the index download.
+      const minimumDisplay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1000;
+      const [reports] = await Promise.all([
+        loadIndex(),
+        new Promise((resolve) => setTimeout(resolve, minimumDisplay))
+      ]);
+      if (version !== searchVersion) return;
+      const matches = search(reports, tree);
+      const batchSize = 15;
+      let shown = 0;
+      const showMore = document.createElement("button");
+      showMore.type = "button";
+      showMore.textContent = "Show more results";
+      const moreRow = document.createElement("li");
+      moreRow.append(showMore);
+      function appendBatch() {
+        const batch = matches.slice(shown, shown + batchSize);
+        const items = batch.map(render);
+        if (shown) moreRow.remove();
+        results.append(...items);
+        if (shown && items.length) {
+          const heading = items[0].querySelector("h3");
+          heading.tabIndex = -1;
+          heading.focus();
+        }
+        shown += batch.length;
+        if (shown < matches.length) results.append(moreRow);
+      }
+      showMore.addEventListener("click", appendBatch);
+      appendBatch();
+      status.textContent = matches.length + (matches.length === 1 ? " result found" : " results found");
+    } catch {
+      if (version === searchVersion) status.textContent =
+        "Search is temporarily unavailable.";
+    } finally {
+      if (version === searchVersion) status.classList.remove("is-searching");
+    }
+  });
+})();
+</script>
+~~~

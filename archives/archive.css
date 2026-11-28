@@ -1,0 +1,11 @@
+#epcl-search label { display: block; font-weight: 600; margin-bottom: .35rem; }
+.epcl-search-controls { display: flex; flex-wrap: wrap; gap: .5rem; }
+.epcl-search-controls input { flex: 1 1 16rem; min-width: 0; }
+.epcl-search-controls input, .epcl-search-controls button {
+  padding: .55rem .75rem; border: 1px solid currentColor; border-radius: .25rem;
+  background: var(--bs-body-bg, Canvas); color: var(--bs-body-color, CanvasText);
+}
+#epcl-results li, .epcl-agency li { margin-bottom: .75rem; }
+#epcl-results p { margin: .2rem 0; overflow-wrap: anywhere; }
+.epcl-agency { margin-bottom: .8rem; }
+.epcl-agency summary { cursor: pointer; font-weight: 600; padding: .35rem 0; }
