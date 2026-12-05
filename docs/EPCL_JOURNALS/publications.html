@@ -135,10 +135,21 @@ ul.task-list li input[type="checkbox"] {
   </li>  
     </ul>
   </li>
-  <li class="nav-item">
-    <a class="nav-link active" href="../EPCL_JOURNALS/publications.html" aria-current="page"> 
-<span class="menu-text">Publications</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-publications" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Publications</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-publications">    
+        <li>
+    <a class="dropdown-item" href="../EPCL_JOURNALS/publications.html">
+ <span class="dropdown-text">Journals &amp; Articles</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../EPCL_JOURNALS/ideas.html">
+ <span class="dropdown-text">Get Help With an Article Idea</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-about" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">About</span>
@@ -194,7 +205,8 @@ ul.task-list li input[type="checkbox"] {
 <div class="epcl-tagline">
 <p>Open-Access Journals in Justice and Public Safety</p>
 </div>
-<p>The <strong>El Paso Crime Lab</strong> publishes peer-reviewed articles in four journals. Each journal features research briefs, professional perspectives, and lessons from practice in policing, corrections, courts, and community safety.</p>
+<p>The <strong>El Paso Crime Lab</strong> publishes research briefs, professional perspectives, and lessons from practice in four peer-reviewed journals.</p>
+<p>If you’re considering a contribution, we can <a href="ideas.html">help you brainstorm an article idea</a>.</p>
 <p><a href="https://forms.gle/65KEVJZxT6PZ4Yfv8" class="epcl-submit-link">Submit your article proposal</a></p>
 </section>
 <fieldset class="publications-hero-art epcl-journal-showcase" aria-label="Select a journal">
@@ -208,24 +220,57 @@ ul.task-list li input[type="checkbox"] {
   <label for="epcl-choose-community-safety">Community Safety</label>
   <div class="epcl-featured-journals">
     <div class="epcl-journal-feature" id="epcl-feature-police">
-      <img class="epcl-feature-cover" src="assets/pj_cover.png" alt="Cover of The Police Journal">
+      <a class="epcl-cover-open" href="assets/pj_cover.png" aria-label="Enlarge the cover of The Police Journal">
+        <img class="epcl-feature-cover" src="assets/pj_cover.png" alt="Cover of The Police Journal">
+        <span class="epcl-cover-expand" aria-hidden="true">⤢</span>
+      </a>
     </div>
     <div class="epcl-journal-feature" id="epcl-feature-corrections">
-      <img class="epcl-feature-cover" src="assets/coj_cover.png" alt="Cover of The Corrections Journal">
+      <a class="epcl-cover-open" href="assets/coj_cover.png" aria-label="Enlarge the cover of The Corrections Journal">
+        <img class="epcl-feature-cover" src="assets/coj_cover.png" alt="Cover of The Corrections Journal">
+        <span class="epcl-cover-expand" aria-hidden="true">⤢</span>
+      </a>
     </div>
     <div class="epcl-journal-feature" id="epcl-feature-courts">
-      <img class="epcl-feature-cover" src="assets/ctj_cover.png" alt="Cover of The Courts Journal">
+      <a class="epcl-cover-open" href="assets/ctj_cover.png" aria-label="Enlarge the cover of The Courts Journal">
+        <img class="epcl-feature-cover" src="assets/ctj_cover.png" alt="Cover of The Courts Journal">
+        <span class="epcl-cover-expand" aria-hidden="true">⤢</span>
+      </a>
     </div>
     <div class="epcl-journal-feature" id="epcl-feature-community-safety">
-      <img class="epcl-feature-cover" src="assets/csj_cover.png" alt="Cover of The Community Safety Journal">
+      <a class="epcl-cover-open" href="assets/csj_cover.png" aria-label="Enlarge the cover of The Community Safety Journal">
+        <img class="epcl-feature-cover" src="assets/csj_cover.png" alt="Cover of The Community Safety Journal">
+        <span class="epcl-cover-expand" aria-hidden="true">⤢</span>
+      </a>
     </div>
   </div>
 </fieldset>
+<dialog class="epcl-cover-viewer" id="epcl-cover-viewer" aria-label="Journal cover">
+  <button type="button" class="epcl-cover-close" autofocus="">Close</button>
+  <img alt="">
+</dialog>
+<script>
+(() => {
+  const viewer = document.getElementById("epcl-cover-viewer");
+  if (typeof viewer.showModal !== "function") return;
+  const image = viewer.querySelector("img");
+  for (const link of document.querySelectorAll(".epcl-publications .epcl-cover-open")) {
+    link.setAttribute("aria-haspopup", "dialog");
+    link.addEventListener("click", (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      image.src = link.href;
+      image.alt = link.querySelector("img").alt;
+      viewer.showModal();
+    });
+  }
+  viewer.querySelector("button").addEventListener("click", () => viewer.close());
+  viewer.addEventListener("click", (event) => {
+    if (event.target === viewer) viewer.close();
+  });
+})();
+</script>
 </div>
-<hr>
-<section id="publications-and-resources" class="level2 epcl-section-title">
-<h2 class="epcl-section-title anchored" data-anchor-id="publications-and-resources">Publications and Resources</h2>
-<p>Explore published contributions, learn about submitting your work, and discover the editorial standards guiding EPCL Publications.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Published Articles</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Aim &amp; Scope</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">For Authors</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">For Editors</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">Editorial Leadership</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-6-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-6" role="tab" aria-controls="tabset-1-6" aria-selected="false" href="">Themed Collections</a></li></ul>
 <div class="tab-content">
@@ -601,21 +646,25 @@ document.addEventListener("DOMContentLoaded", async function () {
 <p>The El Paso Crime Lab publishes research, professional knowledge, and accessible educational resources that advance the science of public safety in the Borderland. Each journal serves a distinct audience and area of the criminal justice system.</p>
 <section id="the-community-safety-journal" class="level3">
 <h3 class="anchored" data-anchor-id="the-community-safety-journal">The Community Safety Journal</h3>
+<p><strong>Online ISSN</strong> · ####-####</p>
 <p><em>The Community Safety Journal</em> makes research and public safety knowledge accessible to community members, local organizations, policymakers, and other interested readers.</p>
 <p>Contributions may examine local public safety concerns, community experiences, criminal justice policy, prevention initiatives, and research findings with practical implications for the Borderland. The journal prioritizes accessible writing and clear explanations that help readers understand complex issues.</p>
 </section>
 <section id="the-police-journal" class="level3">
 <h3 class="anchored" data-anchor-id="the-police-journal">The Police Journal</h3>
+<p><strong>Online ISSN</strong> · ####-####</p>
 <p><em>The Police Journal</em> advances research-informed policing by connecting criminological research, professional experience, and practical knowledge.</p>
 <p>Contributions may address police organizations, patrol operations, problem-oriented policing, crime analysis, officer development, organizational leadership, program evaluation, and emerging issues in law enforcement. The journal welcomes research briefs, educational explainers, professional perspectives, and evaluations of policing strategies.</p>
 </section>
 <section id="the-corrections-journal" class="level3">
 <h3 class="anchored" data-anchor-id="the-corrections-journal">The Corrections Journal</h3>
+<p><strong>Online ISSN</strong> · ####-####</p>
 <p><em>The Corrections Journal</em> examines the institutions, practices, and policies that shape correctional systems.</p>
 <p>Contributions may address jails, prisons, community corrections, institutional safety, rehabilitation, reentry, correctional personnel, and organizational management. The journal emphasizes evidence-informed approaches to improving correctional practice and outcomes.</p>
 </section>
 <section id="the-courts-journal" class="level3">
 <h3 class="anchored" data-anchor-id="the-courts-journal">The Courts Journal</h3>
+<p><strong>Online ISSN</strong> · ####-####</p>
 <p><em>The Courts Journal</em> explores the administration, operation, and impact of courts and related justice institutions.</p>
 <p>Contributions may address court administration, case processing, pretrial practices, sentencing, access to justice, judicial policy, and the experiences of individuals navigating the court system. The journal encourages research and practical perspectives that support effective, fair, and informed justice processes.</p>
 </section>
@@ -706,7 +755,6 @@ document.addEventListener("DOMContentLoaded", async function () {
 <p><em>Advancing the Science of Public Safety.</em></p>
 <p>Good policy begins with good evidence.</p>
 </div>
-</section>
 </div>
 <style>
 /* Hide Quarto's duplicate title block; retain the custom editorial hero. */
@@ -903,53 +951,59 @@ document.addEventListener("DOMContentLoaded", async function () {
   }
 }
 
-/* Centered masthead above the journal showcase. */
+/* Compact masthead and cover display. */
 .epcl-publications .publications-hero {
   display: grid;
-  justify-items: center;
-  gap: clamp(1.4rem, 3.5vw, 2.5rem);
-  padding-block: clamp(1.5rem, 4vw, 3.25rem) clamp(1.25rem, 3vw, 2.5rem);
-  text-align: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 23rem);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding: clamp(1.25rem, 3vw, 2.4rem) clamp(1.15rem, 3.5vw, 3rem);
+  background: #f5e8e1;
+  border-bottom: 1px solid #dbc2b5;
+}
+[data-bs-theme="dark"] .epcl-publications .publications-hero {
+  background: #392a26;
+  border-bottom-color: #69514a;
 }
 .epcl-publications .publications-hero h1 {
-  margin: 0 0 .55rem;
-  font: 600 clamp(2.4rem, 6vw, 5rem)/1.04 Georgia, "Times New Roman", serif;
-  letter-spacing: -.045em;
+  margin: 0 0 .45rem;
+  font: 600 clamp(1.95rem, 3.65vw, 3.25rem)/1.05 Georgia, "Times New Roman", serif;
+  letter-spacing: -.04em;
 }
 .epcl-publications .epcl-tagline {
-  font-size: clamp(1rem, 2vw, 1.28rem);
-  font-weight: 600;
+  font-size: clamp(.95rem, 1.65vw, 1.15rem);
+  font-weight: 650;
   color: var(--accent);
 }
 .epcl-publications .publications-hero-copy p {
-  max-width: 60ch;
-  margin-inline: auto;
+  max-width: 52ch;
+  margin: .65rem 0 0;
 }
-.epcl-publications .publications-hero-copy > p:last-child {
-  margin-bottom: 0;
-}
-.epcl-publications .publications-hero .epcl-submit-link {
-  background: transparent;
-  border: 0;
-  padding: 0;
-  color: var(--accent);
+.epcl-publications .publications-hero-copy p a:not(.epcl-submit-link) {
   text-decoration: underline;
-  text-underline-offset: .25em;
+  text-underline-offset: .18em;
 }
-.epcl-publications .publications-hero .epcl-submit-link:hover {
-  box-shadow: none;
-}
-.epcl-publications .publications-hero .epcl-submit-link::after {
-  content: " →" / "";
-  display: inline-block;
-  margin-left: .35em;
+.epcl-publications .publications-hero-copy .epcl-submit-link {
+  margin-top: .35rem;
+  padding: .45rem .8rem;
 }
 .epcl-publications .epcl-journal-showcase {
-  width: min(100%, 42rem);
+  width: 100%;
   min-inline-size: 0;
   margin: 0;
   padding: 0;
   border: 0;
+  text-align: center;
+}
+.epcl-publications .publications-hero + .panel-tabset { margin-top: .65rem; }
+.epcl-publications .publications-hero + .panel-tabset .tab-content { padding-top: .8rem; }
+@media (max-width: 690px) {
+  .epcl-publications .publications-hero {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: 1rem;
+  }
+  .epcl-publications .epcl-journal-showcase { max-width: 23rem; justify-self: center; }
 }
 .epcl-publications .epcl-journal-choice {
   position: absolute;
@@ -961,8 +1015,9 @@ document.addEventListener("DOMContentLoaded", async function () {
 }
 .epcl-publications .epcl-journal-showcase label {
   display: inline-block;
-  margin: .2rem .25rem;
-  padding: .45rem .75rem;
+  margin: 0 .16rem;
+  padding: .3rem .35rem;
+  font-size: .85rem;
   border-bottom: 2px solid transparent;
   color: var(--muted);
   cursor: pointer;
@@ -979,8 +1034,8 @@ document.addEventListener("DOMContentLoaded", async function () {
 }
 .epcl-publications .epcl-journal-feature {
   display: none;
-  max-width: 32rem;
-  margin: clamp(1.15rem, 3vw, 2rem) auto 0;
+  max-width: 15rem;
+  margin: .65rem auto 0;
   animation: epcl-feature-in 240ms ease-out both;
 }
 #epcl-choose-police:checked ~ .epcl-featured-journals #epcl-feature-police,
@@ -991,8 +1046,63 @@ document.addEventListener("DOMContentLoaded", async function () {
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 12px 18px rgba(28, 37, 42, .18));
+  max-height: 19rem;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 10px rgba(28, 37, 42, .15));
 }
+.epcl-publications .epcl-cover-open {
+  display: inline-block;
+  position: relative;
+  max-width: 100%;
+  vertical-align: top;
+  cursor: zoom-in;
+}
+.epcl-publications .epcl-cover-expand {
+  position: absolute;
+  right: .35rem;
+  bottom: .35rem;
+  padding: .05rem .4rem;
+  border-radius: .2rem;
+  color: #fff;
+  background: #241c18;
+  font-size: 1.15rem;
+}
+.epcl-publications .epcl-cover-viewer {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 3.5rem 1rem 1rem;
+  border: 0;
+  color: #fff;
+  background: rgba(23, 18, 15, .95);
+}
+.epcl-publications .epcl-cover-viewer[open] { display: grid; place-items: center; }
+.epcl-publications .epcl-cover-viewer img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100dvh - 4.5rem);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.epcl-publications .epcl-cover-close {
+  position: absolute;
+  top: .65rem;
+  right: .85rem;
+  padding: .4rem .8rem;
+  border: 1px solid #fff;
+  border-radius: .3rem;
+  color: #fff;
+  background: #241c18;
+  font: inherit;
+  cursor: pointer;
+}
+.epcl-publications .epcl-cover-close:focus-visible { outline-color: #fff; }
 @keyframes epcl-feature-in {
   from { opacity: 0; transform: translateY(.35rem); }
   to { opacity: 1; transform: translateY(0); }

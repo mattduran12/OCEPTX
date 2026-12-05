@@ -35,7 +35,11 @@ website:
             href: police_stops_tool.qmd
 
       - text: "Publications"
-        href: EPCL_JOURNALS/publications.qmd
+        menu:
+          - text: "Journals & Articles"
+            href: EPCL_JOURNALS/publications.qmd
+          - text: "Get Help With an Article Idea"
+            href: EPCL_JOURNALS/ideas.qmd
 
       - text: "About"
         menu:

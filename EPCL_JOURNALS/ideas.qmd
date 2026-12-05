@@ -1,0 +1,324 @@
+---
+pagetitle: "Share an article idea | EPCL Publications"
+format:
+  html:
+    toc: false
+---
+
+```{=html}
+<style>
+#epcl-pitch {
+  --ink: #28201c;
+  --accent: #843c29;
+  --paper: #fffdf9;
+  max-width: 42rem;
+  margin: clamp(1rem, 5vw, 3rem) auto;
+  padding: clamp(1.25rem, 5vw, 2.75rem);
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid #dac8bd;
+  border-top: 4px solid var(--accent);
+}
+#epcl-pitch * { box-sizing: border-box; }
+#epcl-pitch .brand {
+  color: var(--accent);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+#epcl-pitch h1 {
+  margin: .45rem 0 .5rem;
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  font: 500 clamp(2.15rem, 6vw, 3.5rem)/1.04 Georgia, serif;
+  letter-spacing: -.035em;
+}
+#epcl-pitch .starter {
+  margin: 1.25rem 0;
+  padding: .65rem .9rem;
+  border-left: 3px solid #c99780;
+  background: #f6ebe3;
+}
+#epcl-pitch .prompt {
+  display: grid;
+  align-content: center;
+  min-height: 3.2rem;
+  font: italic 1.25rem/1.3 Georgia, serif;
+}
+#epcl-pitch .prompt > span { grid-area: 1 / 1; }
+#epcl-pitch .prompt[data-typing] .full { opacity: 0; }
+#epcl-pitch .typed::after {
+  content: "";
+  display: inline-block;
+  height: .9em;
+  margin-left: .12em;
+  border-left: 1px solid var(--accent);
+  vertical-align: -.05em;
+}
+#epcl-pitch .prompt:not([data-typing]) .typed { display: none; }
+#epcl-pitch .controls { display: flex; flex-wrap: wrap; gap: .25rem .9rem; }
+#epcl-pitch label { display: block; margin: .85rem 0 .25rem; font-weight: 650; }
+#epcl-pitch textarea, #epcl-pitch input[type=email], #epcl-pitch select {
+  width: 100%;
+  padding: .65rem;
+  border: 1px solid #a9958a;
+  border-radius: 5px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+}
+#epcl-pitch select { max-width: 25rem; }
+#epcl-pitch textarea { resize: vertical; }
+#epcl-pitch button { font: inherit; cursor: pointer; }
+#epcl-pitch .controls button {
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  padding: .3rem 0;
+  font-size: .875rem;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+#epcl-pitch .send {
+  margin-top: 1rem;
+  padding: .65rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 5px;
+  background: var(--accent);
+  color: white;
+  font-weight: 650;
+}
+#epcl-pitch .send:disabled { opacity: .7; cursor: wait; }
+#epcl-pitch :focus-visible { outline: 3px solid #21557b; outline-offset: 3px; }
+#epcl-pitch #epcl-status { margin: .6rem 0 0; }
+#epcl-pitch #epcl-status:empty { margin: 0; }
+</style>
+
+<section id="epcl-pitch" aria-labelledby="epcl-title">
+  <div class="brand">EPCL Publications</div>
+  <h1 id="epcl-title">What would you write about?</h1>
+  <p>Send us one sentence and we'll help you brainstorm your article idea. If you're ready, <a href="https://forms.gle/Dn8UZbmUbnepcMeW7">submit your proposal for review</a>.</p>
+
+  <div id="epcl-prompt-tools" hidden>
+    <label for="epcl-category">Where does your idea come from?</label>
+    <select id="epcl-category">
+      <option value=""> </option>
+      <option value="school">School or research</option>
+      <option value="work">Day-to-day work</option>
+      <option value="leadership">Leading a team or program</option>
+      <option value="community">Community or lived experience</option>
+    </select>
+    <div class="starter">
+      <div class="prompt" id="epcl-prompt">
+        <span class="full" id="epcl-full" aria-live="polite" aria-atomic="true"></span>
+        <span class="typed" id="epcl-typed" aria-hidden="true"></span>
+      </div>
+      <div class="controls">
+        <button id="epcl-use" type="button" aria-describedby="epcl-full">Use this sentence starter</button>
+        <button id="epcl-next" type="button">Next one</button>
+      </div>
+    </div>
+  </div>
+
+  <form id="epcl-form" action="https://formspree.io/f/mvkrozzj" method="post">
+    <label for="epcl-idea">Your one-sentence article idea</label>
+    <textarea id="epcl-idea" name="idea" rows="3" required></textarea>
+    <label for="epcl-email">Your email (so we can help you brainstorm)</label>
+    <input id="epcl-email" type="email" name="email" autocomplete="email" required>
+    <input type="hidden" name="_subject" value="New EPCL article idea">
+    <button class="send" id="epcl-send" type="submit">Send my idea</button>
+    <p id="epcl-status" role="status" aria-atomic="true"></p>
+  </form>
+</section>
+
+<script>
+(() => {
+  const get = (name) => document.getElementById("epcl-" + name);
+  // Edit these lists to change the starters. IDs support links like ?prompt=first-shift.
+  const general = [
+    { id: "general", stem: "One thing I wish more people knew about public safety in El Paso is" }
+  ];
+const groups = {
+  school: [
+    { id: "class-paper", stem: "A paper I wrote for class could help explain" },
+    { id: "research", stem: "One finding from my research I’d want people working in public safety to know is" },
+    { id: "local-report", stem: "Something I found in a local report that surprised me was" },
+    { id: "local-data", stem: "When I looked at public data from El Paso, I noticed" },
+    { id: "changed-mind", stem: "One thing I changed my mind about after reading the research was" },
+    { id: "policy-comparison", stem: "When I compared how two agencies handle the same issue, I noticed" },
+    { id: "local-history", stem: "An old El Paso report made me wonder why we changed the way we" },
+    { id: "thesis-question", stem: "A question my thesis left me wanting to answer was" },
+    { id: "missing-data", stem: "One thing the available data couldn’t tell me was" },
+    { id: "research-to-practice", stem: "A study I read made me wonder how this idea would work in El Paso if we" }
+  ],
+  work: [
+    { id: "first-shift", stem: "One thing I wish someone had told me when I started was" },
+    { id: "process", stem: "One part of the process people often ask me to explain is" },
+    { id: "other-team", stem: "Something another team taught me about my own work was" },
+    { id: "report-feedback", stem: "A piece of feedback that changed how I write reports was" },
+    { id: "handoff", stem: "One detail that helps me when I take over someone else’s work is" },
+    { id: "first-testimony", stem: "The first time I testified, I realized I should have included" },
+    { id: "court-visit", stem: "One thing I wish people knew before their first court visit is" },
+    { id: "release-planning", stem: "One thing that makes it easier to connect someone with services after release is" },
+    { id: "records", stem: "A step in our records process that often trips people up is" },
+    { id: "new-coworker", stem: "One thing I always show a new coworker is" }
+  ],
+  leadership: [
+    { id: "supervisor", stem: "One change our team tried that taught us something was" },
+    { id: "team-problem", stem: "A problem our team kept running into was" },
+    { id: "decision", stem: "A decision I’d want the next person in my role to understand is" },
+    { id: "coaching", stem: "One change I made to how I give staff feedback was" },
+    { id: "rollout", stem: "One thing we underestimated when we rolled out a new program was" },
+    { id: "staff-input", stem: "A decision I changed after listening to frontline staff was" },
+    { id: "measure", stem: "One thing we started tracking to see whether a change was helping was" },
+    { id: "tradeoff", stem: "A trade-off we had to make when deciding where to put staff time was" },
+    { id: "coordination", stem: "One thing that made it easier for our agency to work with another was" },
+    { id: "changed-course", stem: "We decided to change course when we noticed" }
+  ],
+  community: [
+    { id: "community", stem: "One thing I wish people knew about safety in my neighborhood is" },
+    { id: "getting-help", stem: "One thing that would have made it easier for me to get help was" },
+    { id: "local-effort", stem: "Something our community tried to make a public space safer was" },
+    { id: "local-place", stem: "A place in El Paso feels safer to me when" },
+    { id: "public-meeting", stem: "One question I wish someone had asked at a public safety meeting was" },
+    { id: "finding-information", stem: "When I looked for information from a local agency, the hardest part was" },
+    { id: "language-access", stem: "One thing that would make it easier to get public safety information in the language I use is" },
+    { id: "seeking-support", stem: "Something I learned while helping someone find local services was" },
+    { id: "youth-perspective", stem: "One thing I wish adults understood about how young people get around El Paso is" },
+    { id: "local-question", stem: "One question about safety in El Paso I’d like someone to look into is" }
+  ]
+};
+
+  const allPrompts = [...general, ...Object.values(groups).flat()];
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const category = get("category");
+  const prompt = get("prompt");
+  const full = get("full");
+  const typed = get("typed");
+  const form = get("form");
+  const idea = get("idea");
+  const email = get("email");
+  const send = get("send");
+  const status = get("status");
+  const useStarter = get("use");
+  const requested = new URLSearchParams(location.search).get("prompt");
+  const linkedGroup = Object.keys(groups).find((key) =>
+    groups[key].some(({ id }) => id === requested)
+  );
+  category.value = linkedGroup || "";
+  let starters = groups[category.value] || allPrompts;
+  let index = Math.max(0, starters.findIndex(({ id }) => id === requested));
+  let timer;
+  let insertedStem = "";
+
+  function stopTyping() {
+    clearTimeout(timer);
+    prompt.removeAttribute("data-typing");
+    typed.textContent = "";
+  }
+
+  function showPrompt() {
+    stopTyping();
+    const sentence = starters[index].stem + "…";
+    full.textContent = sentence;
+    if (motion.matches || document.hidden) return;
+
+    let count = 0;
+    prompt.setAttribute("data-typing", "");
+    function type() {
+      const char = sentence[count++];
+      typed.textContent = sentence.slice(0, count);
+      if (count === sentence.length) {
+        stopTyping();
+        return;
+      }
+
+      // Short bursts of letters with longer pauses between some words.
+      const delay = char === " "
+        ? 110 + Math.random() * 135 + (Math.random() < .3 ? 210 : 0)
+        : 32 + Math.random() * 68;
+      timer = setTimeout(type, delay);
+    }
+    timer = setTimeout(type, 240);
+  }
+
+  category.addEventListener("change", () => {
+    starters = groups[category.value] || allPrompts;
+    index = 0;
+    showPrompt();
+  });
+  get("next").addEventListener("click", () => {
+    index = (index + 1) % starters.length;
+    showPrompt();
+  });
+  motion.addEventListener("change", stopTyping);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stopTyping();
+  });
+
+  useStarter.addEventListener("click", () => {
+    if (!idea.value.trim() || idea.value.trim() === insertedStem) {
+      insertedStem = starters[index].stem;
+      idea.value = insertedStem + " ";
+      idea.setCustomValidity("");
+      status.textContent = "";
+    }
+    idea.focus();
+    idea.setSelectionRange(idea.value.length, idea.value.length);
+  });
+  form.addEventListener("focusin", stopTyping);
+  idea.addEventListener("input", () => {
+    stopTyping();
+    idea.setCustomValidity("");
+    status.textContent = "";
+  });
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (send.disabled) return;
+    stopTyping();
+    const message = idea.value.trim();
+    if (!message || allPrompts.some(({ stem }) => stem === message)) {
+      idea.setCustomValidity("Add a few words about your idea.");
+      idea.reportValidity();
+      return;
+    }
+
+    const data = new FormData(form);
+    data.set("idea", message);
+    if (category.value) data.set("category", category.selectedOptions[0].textContent);
+    send.disabled = true;
+    useStarter.disabled = true;
+    idea.readOnly = true;
+    email.readOnly = true;
+    send.textContent = "Sending…";
+    status.textContent = "Sending your idea…";
+    try {
+      const response = await fetch(form.action, {
+        method: form.method,
+        body: data,
+        headers: { Accept: "application/json" }
+      });
+      const result = await response.json();
+      if (!response.ok || result.ok !== true) throw new Error("Submission failed");
+      form.reset();
+      insertedStem = "";
+      status.textContent = "Thanks! Your idea was sent.";
+    } catch {
+      status.textContent = "We couldn’t confirm your idea was sent. Your text is still here. Please try again.";
+    } finally {
+      send.disabled = false;
+      useStarter.disabled = false;
+      idea.readOnly = false;
+      email.readOnly = false;
+      send.textContent = "Send my idea";
+    }
+  });
+
+  get("prompt-tools").hidden = false;
+  showPrompt();
+})();
+</script>
+```
