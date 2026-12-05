@@ -6,6 +6,10 @@ page-layout: full
 title-block-style: none
 toc: false
 resources:
+  - assets/pj_cover.png
+  - assets/coj_cover.png
+  - assets/ctj_cover.png
+  - assets/csj_cover.png
   - assets/EPCL_Publications_Editor_Quick_Guide.pdf
 ---
 
@@ -28,11 +32,32 @@ The **El Paso Crime Lab** publishes peer-reviewed articles in four journals. Eac
 
 :::
 
-::: {.publications-hero-art}
-
-![](assets/journal_covers_epcl_fan_nobg.png){fig-alt="Artwork for the four EPCL journals on policing, corrections, courts, and community safety"}
-
-:::
+```{=html}
+<fieldset class="publications-hero-art epcl-journal-showcase" aria-label="Select a journal">
+  <input class="epcl-journal-choice" type="radio" name="epcl-featured-journal" id="epcl-choose-police" checked>
+  <label for="epcl-choose-police">Police</label>
+  <input class="epcl-journal-choice" type="radio" name="epcl-featured-journal" id="epcl-choose-corrections">
+  <label for="epcl-choose-corrections">Corrections</label>
+  <input class="epcl-journal-choice" type="radio" name="epcl-featured-journal" id="epcl-choose-courts">
+  <label for="epcl-choose-courts">Courts</label>
+  <input class="epcl-journal-choice" type="radio" name="epcl-featured-journal" id="epcl-choose-community-safety">
+  <label for="epcl-choose-community-safety">Community Safety</label>
+  <div class="epcl-featured-journals">
+    <div class="epcl-journal-feature" id="epcl-feature-police">
+      <img class="epcl-feature-cover" src="assets/pj_cover.png" alt="Cover of The Police Journal">
+    </div>
+    <div class="epcl-journal-feature" id="epcl-feature-corrections">
+      <img class="epcl-feature-cover" src="assets/coj_cover.png" alt="Cover of The Corrections Journal">
+    </div>
+    <div class="epcl-journal-feature" id="epcl-feature-courts">
+      <img class="epcl-feature-cover" src="assets/ctj_cover.png" alt="Cover of The Courts Journal">
+    </div>
+    <div class="epcl-journal-feature" id="epcl-feature-community-safety">
+      <img class="epcl-feature-cover" src="assets/csj_cover.png" alt="Cover of The Community Safety Journal">
+    </div>
+  </div>
+</fieldset>
+```
 
 :::::
 
@@ -512,15 +537,6 @@ Editors review short proposals and full articles. Each assignment arrives by ema
 
 [Open the Editor Quick Guide (PDF)](assets/EPCL_Publications_Editor_Quick_Guide.pdf)
 
-```{=html}
-<iframe
-  class="editor-quick-guide"
-  src="assets/EPCL_Publications_Editor_Quick_Guide.pdf"
-  title="EPCL Publications Editor Quick Guide"
-  loading="lazy">
-</iframe>
-```
-
 ### Editorial policies
 
 EPCL bases publication decisions on the quality, relevance, and fit of each submission. Two editors independently review each proposal and article without seeing the author’s identity, and EPCL resolves split decisions. Authors are responsible for the accuracy of their work and for crediting their sources. Authors and editors should disclose any interests or relationships that could influence their work or judgment. EPCL explains copyright and reuse terms during submission and acceptance and may issue a correction, expression of concern, or retraction when needed.
@@ -768,7 +784,7 @@ Good policy begins with good evidence.
   }
 }
 
-/* Stacked masthead for the wide, transparent journal-cover artwork. */
+/* Centered masthead above the journal showcase. */
 .epcl-publications .publications-hero {
   display: grid;
   justify-items: center;
@@ -809,21 +825,61 @@ Good policy begins with good evidence.
   display: inline-block;
   margin-left: .35em;
 }
-.epcl-publications .publications-hero-art {
-  width: min(100%, 51rem);
-}
-.epcl-publications .publications-hero-art :is(p, figure) {
-  max-width: none;
+.epcl-publications .epcl-journal-showcase {
+  width: min(100%, 42rem);
+  min-inline-size: 0;
   margin: 0;
+  padding: 0;
+  border: 0;
 }
-.epcl-publications .publications-hero-art img {
+.epcl-publications .epcl-journal-choice {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.epcl-publications .epcl-journal-showcase label {
+  display: inline-block;
+  margin: .2rem .25rem;
+  padding: .45rem .75rem;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-weight: 650;
+}
+.epcl-publications .epcl-journal-showcase label:hover,
+.epcl-publications .epcl-journal-choice:checked + label {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+.epcl-publications .epcl-journal-choice:focus-visible + label {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.epcl-publications .epcl-journal-feature {
+  display: none;
+  max-width: 32rem;
+  margin: clamp(1.15rem, 3vw, 2rem) auto 0;
+  animation: epcl-feature-in 240ms ease-out both;
+}
+#epcl-choose-police:checked ~ .epcl-featured-journals #epcl-feature-police,
+#epcl-choose-corrections:checked ~ .epcl-featured-journals #epcl-feature-corrections,
+#epcl-choose-courts:checked ~ .epcl-featured-journals #epcl-feature-courts,
+#epcl-choose-community-safety:checked ~ .epcl-featured-journals #epcl-feature-community-safety { display: block; }
+.epcl-publications .epcl-feature-cover {
   display: block;
   width: 100%;
   height: auto;
-  /* Crop the transparent margin above and below the covers. */
-  aspect-ratio: 2048 / 908;
-  object-fit: cover;
-  object-position: center 59%;
+  filter: drop-shadow(0 12px 18px rgba(28, 37, 42, .18));
+}
+@keyframes epcl-feature-in {
+  from { opacity: 0; transform: translateY(.35rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .epcl-publications .epcl-journal-feature { animation: none; }
 }
 
 .epcl-publications .article-authors {
@@ -832,13 +888,6 @@ Good policy begins with good evidence.
   color: var(--ink);
   font-size: .89rem;
   overflow-wrap: anywhere;
-}
-.epcl-publications .editor-quick-guide {
-  display: block;
-  width: 100%;
-  height: clamp(22rem, 70vh, 46rem);
-  border: 1px solid var(--line);
-  margin: .75rem 0 2rem;
 }
 </style>
 ```
