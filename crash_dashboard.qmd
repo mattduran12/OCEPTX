@@ -16,7 +16,7 @@ editor: source
 
 This dashboard tracks all reported vehicle crashes in El Paso, Texas classified as alcohol-related. Data for the year 2025 and 2026 is updated monthly. Note that counts may change as additional crash reports are submitted and processed.
 
-<b>Last data update:</b> November 9, 2026
+<b>Last data update:</b> December 12, 2026
 
 :::
 
@@ -43,8 +43,8 @@ suppressMessages(library(leaflet.extras))
 suppressMessages(library(sf))
 
 
-file1 <- "C:/Users/Matt/Documents/data/ep_data_(01-01-2016 to 10-31-2026).csv"
-file2 <- "C:/Users/mduran29/Documents/Crash Data/ep_data_(01-01-2016 to 10-31-2026).csv"
+file1 <- "C:/Users/mduran29/Documents/Crash Data/ep_data_(01-01-2016 to 11-30-2026).csv"
+file2 <- "C:/Users/mduran29/Documents/Crash Data/ep_data_(01-01-2016 to 11-30-2026).csv"
 
 if (file.exists(file1)) {
   data <- read.csv(file1, header = TRUE)
