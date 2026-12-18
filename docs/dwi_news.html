@@ -211,7 +211,7 @@ ul.task-list li input[type="checkbox"] {
 <p style="margin-top:-10px; margin-bottom:14px; color:#555; font-size:0.95em; line-height:1.4;">
 Articles are pulled from Google News using keywords related to “DWI/DUI” and “impaired driving” combined with “El Paso”. Sources include English and Spanish media. This feed updates every 12-hours.
 </p>
-<p>Last updated: December 17, 2026 • 08:13 PM (MST)</p>
+<p>Last updated: December 18, 2026 • 10:08 AM (MST)</p>
 <div style="display:flex; gap:12px; margin-bottom:8px; width:100%; align-items:center;">
 <p><input id="searchBox" type="text" placeholder="Search news stories" style="flex:1; padding:12px; border-radius:8px; border:1px solid #ddd; font-size:14px;"></p>
 <p><select id="categoryFilter" style="width:220px; padding:12px; border-radius:8px; border:1px solid #ddd;"> <option value="all">All Tags</option> <option value="DWI">DWI</option> <option value="Crash">Crash</option> <option value="Policy">Policy</option> <option value="Arrest">Arrest</option> <option value="Court">Court</option> <option value="Legislation">Legislation</option> <option value="Enforcement">Enforcement</option> <option value="Alcohol">Alcohol</option> <option value="Traffic">Traffic</option> <option value="Injury">Injury</option> <option value="Fatality">Fatality</option> <option value="Police">Police</option> <option value="Texas">Texas</option> <option value="ElPaso">El Paso</option> </select></p>
@@ -229,7 +229,52 @@ Articles are pulled from Google News using keywords related to “DWI/DUI” and
 <div style="margin-top:20px; text-align:center;">
 <p><button onclick="prevPage()">Previous</button> <span id="pageInfo" style="margin:0 10px;"></span> <button onclick="nextPage()">Next</button></p>
 </div>
-<div class="news-card" data-tags="DWI,Policy,Texas" style="
+<div class="news-card" data-tags="DWI,Crash,ElPaso" style="
+        padding:16px;
+        border-radius:12px;
+        background:#fff3d6;
+        border:1px solid #e5e7eb;
+        position:relative;
+        transition: all 0.25s ease;
+      " onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.12)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+<div style="position:absolute; top:10px; right:12px; font-size:0.75em; color:#888;">
+December 18, 2026
+</div>
+<div style="font-size:0.75em; font-weight:700; color:#7a2e1d; margin-bottom:6px;">
+HOODLINE
+</div>
+<a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxQUEFZbUdxX0lPZE8zZlBBRlVqaF9mbG1tTHd3VXZHcHZjSklyR1prWWxvODQ0TVA3RDdBajNsR01Idmt4OEtqWTRRaUJvR1dEM3Q2R2NCVTRFQTk4dVRiM2puZ1l2WFhHTGxNXy12QW1HRzJzaXhzQWdpMjRaTGpNSHRULUdhbVV6clJ6LTBYY29rd196OGVuMzVrSVdCWG83RnM5X0lB?oc=5" target="_blank" style="
+        font-size:1.05em;
+        font-weight:600;
+        color:#5c1f14;
+        text-decoration:none;
+      ">El Paso Man Sentenced in DWI Crash That Killed Teen</a>
+<div style="margin-top:10px;">
+<span style="
+              font-size:0.7em;
+              background:#7a2e1d;
+              color:#fff3d6;
+              padding:4px 8px;
+              border-radius:6px;
+              margin-right:6px;
+            ">DWI</span><span style="
+              font-size:0.7em;
+              background:#7a2e1d;
+              color:#fff3d6;
+              padding:4px 8px;
+              border-radius:6px;
+              margin-right:6px;
+            ">Crash</span><span style="
+              font-size:0.7em;
+              background:#7a2e1d;
+              color:#fff3d6;
+              padding:4px 8px;
+              border-radius:6px;
+              margin-right:6px;
+            ">ElPaso</span>
+</div>
+</div>
+<div class="news-card" data-tags="DWI,Enforcement,ElPaso" style="
         padding:16px;
         border-radius:12px;
         background:#fff3d6;
@@ -243,7 +288,52 @@ December 18, 2026
 <div style="font-size:0.75em; font-weight:700; color:#7a2e1d; margin-bottom:6px;">
 KDBC
 </div>
-<a href="https://news.google.com/rss/articles/CBMiyAFBVV95cUxNWFMxMEEyS091YW96dG1scG1DOWU2am83eEEtbk5pVFAwQTFhdktEeFl5ZWhpRDQyOHlMUW1JOEhFZUJwd3FyTXlqSm9KWUxTd1Buby1DV2pDVDZhTFpBU2hEZ21ybF9qUnc4NnU0Ti1MR1FPdlJFUFVJNEQwNVRLWEpGa0RCUUt1N1g1ZHlSVVFtcnhOdE42M2xWOFZWTHV3a3ZXWk4zSWZoVS1hQThzVllvVHI0SWdYWE5ya2dIZG1udzItTkF3bw?oc=5" target="_blank" style="
+<a href="https://news.google.com/rss/articles/CBMitgFBVV95cUxQMkt1cnZNX3NpZW5BcXFoNVNYXzR5TDVkeldKRjVlV1FfRTh5TkpxaEdCZURrWkVuOTFUOVJGMVFSNTdBTFpBdlJuSjVsUjNHWUZsS2dUX0tNOGQ5UUc4Z0FINk9DQU96anFPSmJfS05SeWZJTlZZM3hrdGRqNThqSTNMcmxvaFR1aEZhTlNNQXNzSUtoTk8xTV9rWC00MlV2VnJNeGNOUnU2T3ZRTloxeVMwNHRUZw?oc=5" target="_blank" style="
+        font-size:1.05em;
+        font-weight:600;
+        color:#5c1f14;
+        text-decoration:none;
+      ">El Paso Sheriff, TxDOT launch increased DWI enforcement for holiday season</a>
+<div style="margin-top:10px;">
+<span style="
+              font-size:0.7em;
+              background:#7a2e1d;
+              color:#fff3d6;
+              padding:4px 8px;
+              border-radius:6px;
+              margin-right:6px;
+            ">DWI</span><span style="
+              font-size:0.7em;
+              background:#7a2e1d;
+              color:#fff3d6;
+              padding:4px 8px;
+              border-radius:6px;
+              margin-right:6px;
+            ">Enforcement</span><span style="
+              font-size:0.7em;
+              background:#7a2e1d;
+              color:#fff3d6;
+              padding:4px 8px;
+              border-radius:6px;
+              margin-right:6px;
+            ">ElPaso</span>
+</div>
+</div>
+<div class="news-card" data-tags="DWI,Policy,Texas" style="
+        padding:16px;
+        border-radius:12px;
+        background:#fff3d6;
+        border:1px solid #e5e7eb;
+        position:relative;
+        transition: all 0.25s ease;
+      " onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.12)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+<div style="position:absolute; top:10px; right:12px; font-size:0.75em; color:#888;">
+December 18, 2026
+</div>
+<div style="font-size:0.75em; font-weight:700; color:#7a2e1d; margin-bottom:6px;">
+KFOX
+</div>
+<a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxQclNfQmo0M1BqU2VIOWh4aHFCS3A1NGkwYko2My0wMEYyVGpuTktBNmh6U1NTOGNxc2lHTmVlX3Q3ck0ydlZVZHFRQXlFNE1hNFBBN2pwbnJMVks3dVQ5VG1vU3JJdkFod0pMWENPdnVibmtIM1VTbm51eV8yMVR3WmFkSjVKODQ0M3RRYkt6anBJaXllMnNtN3RNZmhhWk0?oc=5" target="_blank" style="
         font-size:1.05em;
         font-weight:600;
         color:#5c1f14;
@@ -319,96 +409,6 @@ KVIA
             ">ElPaso</span>
 </div>
 </div>
-<div class="news-card" data-tags="DWI,Policy,Texas" style="
-        padding:16px;
-        border-radius:12px;
-        background:#fff3d6;
-        border:1px solid #e5e7eb;
-        position:relative;
-        transition: all 0.25s ease;
-      " onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.12)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
-<div style="position:absolute; top:10px; right:12px; font-size:0.75em; color:#888;">
-December 17, 2026
-</div>
-<div style="font-size:0.75em; font-weight:700; color:#7a2e1d; margin-bottom:6px;">
-KFOX
-</div>
-<a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxQclNfQmo0M1BqU2VIOWh4aHFCS3A1NGkwYko2My0wMEYyVGpuTktBNmh6U1NTOGNxc2lHTmVlX3Q3ck0ydlZVZHFRQXlFNE1hNFBBN2pwbnJMVks3dVQ5VG1vU3JJdkFod0pMWENPdnVibmtIM1VTbm51eV8yMVR3WmFkSjVKODQ0M3RRYkt6anBJaXllMnNtN3RNZmhhWk0?oc=5" target="_blank" style="
-        font-size:1.05em;
-        font-weight:600;
-        color:#5c1f14;
-        text-decoration:none;
-      ">Texas senator unveils new DWI crackdown bills: interlocks, bar rides, felony 2nd offense</a>
-<div style="margin-top:10px;">
-<span style="
-              font-size:0.7em;
-              background:#7a2e1d;
-              color:#fff3d6;
-              padding:4px 8px;
-              border-radius:6px;
-              margin-right:6px;
-            ">DWI</span><span style="
-              font-size:0.7em;
-              background:#7a2e1d;
-              color:#fff3d6;
-              padding:4px 8px;
-              border-radius:6px;
-              margin-right:6px;
-            ">Policy</span><span style="
-              font-size:0.7em;
-              background:#7a2e1d;
-              color:#fff3d6;
-              padding:4px 8px;
-              border-radius:6px;
-              margin-right:6px;
-            ">Texas</span>
-</div>
-</div>
-<div class="news-card" data-tags="DWI,Enforcement,ElPaso" style="
-        padding:16px;
-        border-radius:12px;
-        background:#fff3d6;
-        border:1px solid #e5e7eb;
-        position:relative;
-        transition: all 0.25s ease;
-      " onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.12)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
-<div style="position:absolute; top:10px; right:12px; font-size:0.75em; color:#888;">
-December 17, 2026
-</div>
-<div style="font-size:0.75em; font-weight:700; color:#7a2e1d; margin-bottom:6px;">
-KFOX
-</div>
-<a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxNWEVDejhlaFVHa2NNZ3EzOEtnY2FCMGlkdHNpb0hhMklLMWIyOXJ1YW9DdENLSTU4ZlFYUkNTcDcxZGwtRUVibXpQQnFNdURkLTk2cWhTWkNuTXlKOVMzRzRXOVBmcWNhd2F4d2tZRWk3bnNLbllNYlhhb2VReHVWa1JWWnBoZFFyYW93SjFJemh2dy1sR29abVZKRU5XR0hzTGxWaTlB?oc=5" target="_blank" style="
-        font-size:1.05em;
-        font-weight:600;
-        color:#5c1f14;
-        text-decoration:none;
-      ">El Paso Sheriff, TxDOT launch increased DWI enforcement for holiday season</a>
-<div style="margin-top:10px;">
-<span style="
-              font-size:0.7em;
-              background:#7a2e1d;
-              color:#fff3d6;
-              padding:4px 8px;
-              border-radius:6px;
-              margin-right:6px;
-            ">DWI</span><span style="
-              font-size:0.7em;
-              background:#7a2e1d;
-              color:#fff3d6;
-              padding:4px 8px;
-              border-radius:6px;
-              margin-right:6px;
-            ">Enforcement</span><span style="
-              font-size:0.7em;
-              background:#7a2e1d;
-              color:#fff3d6;
-              padding:4px 8px;
-              border-radius:6px;
-              margin-right:6px;
-            ">ElPaso</span>
-</div>
-</div>
 <div class="news-card" data-tags="DWI,Arrest" style="
         padding:16px;
         border-radius:12px;
@@ -421,7 +421,7 @@ KFOX
 December 17, 2026
 </div>
 <div style="font-size:0.75em; font-weight:700; color:#7a2e1d; margin-bottom:6px;">
-NET NOTICIAS
+NETNOTICIAS
 </div>
 <a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxPNWtFbXVoX2VmeWRhampaYUxXb2M3OWNyQ3FPSkhEN3RMcjlhT0x1UEhtWGI1WlBCVllGYWdKQ01oR0JBVTZKZUFUeXVkYWUxUmlTc1VRRVphVVhOTWpTeWRtRVdWTXVMZXJwQ1pBVGhJd1FJbVZET3BfeHY5djNFakt3TVg3MXV6TnhIaUR4bUI0Yk0zUXlJZE90XzlLa2RmdEhBTFlB?oc=5" target="_blank" style="
         font-size:1.05em;
@@ -445,51 +445,6 @@ NET NOTICIAS
               border-radius:6px;
               margin-right:6px;
             ">Arrest</span>
-</div>
-</div>
-<div class="news-card" data-tags="DWI,Enforcement,ElPaso" style="
-        padding:16px;
-        border-radius:12px;
-        background:#fff3d6;
-        border:1px solid #e5e7eb;
-        position:relative;
-        transition: all 0.25s ease;
-      " onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.12)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
-<div style="position:absolute; top:10px; right:12px; font-size:0.75em; color:#888;">
-December 17, 2026
-</div>
-<div style="font-size:0.75em; font-weight:700; color:#7a2e1d; margin-bottom:6px;">
-KDBC
-</div>
-<a href="https://news.google.com/rss/articles/CBMivAFBVV95cUxQejNxaEpXM2puY3JLQ1Q4M1FpLUN6UHU2a0lXZmV6ZURfQmJ2RWVrR3J3aGpSWjV3dEVIaFpNSkhwQ1dDam9kQVk4MlhDLUpHQlE2a1FIUG1hRkhieVVBSWhiM19jU3Ixa2REVEphVXFERVZDQWpVRHNDbkRjY2lnaC1weXU1Y1pIREdsYnloRnNjZ0Y2dWpCb2lCSVF5MV9MVmw2YjdGaTFid1pVQ2xrSUoyM0MtMk90d0NpYw?oc=5" target="_blank" style="
-        font-size:1.05em;
-        font-weight:600;
-        color:#5c1f14;
-        text-decoration:none;
-      ">El Paso Sheriff, TxDOT launch increased DWI enforcement for holiday season</a>
-<div style="margin-top:10px;">
-<span style="
-              font-size:0.7em;
-              background:#7a2e1d;
-              color:#fff3d6;
-              padding:4px 8px;
-              border-radius:6px;
-              margin-right:6px;
-            ">DWI</span><span style="
-              font-size:0.7em;
-              background:#7a2e1d;
-              color:#fff3d6;
-              padding:4px 8px;
-              border-radius:6px;
-              margin-right:6px;
-            ">Enforcement</span><span style="
-              font-size:0.7em;
-              background:#7a2e1d;
-              color:#fff3d6;
-              padding:4px 8px;
-              border-radius:6px;
-              margin-right:6px;
-            ">ElPaso</span>
 </div>
 </div>
 <div class="news-card" data-tags="ElPaso" style="
@@ -532,37 +487,6 @@ EL PASO TIMES
         transition: all 0.25s ease;
       " onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.12)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
 <div style="position:absolute; top:10px; right:12px; font-size:0.75em; color:#888;">
-December 16, 2026
-</div>
-<div style="font-size:0.75em; font-weight:700; color:#7a2e1d; margin-bottom:6px;">
-EL PASO TIMES
-</div>
-<a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxPZ3VHZjVGdWVjRUdjYmhsQi1FSUdiZnlaek03NDY0ZnJ6bEJTX0NKMmp4ajl2TF9BSUlqUGpnUjJLREdVa3pmbGtKdzl1RjN1TU4xdWpOZDh0WVRYR3k3Vkg1eno2QmtWNDZUMFlERlFkS3hydURSbGZ0TDhMb1Z6eUEtRHl1RnlvcFB2TTJmWXpKY2lKaVBqellCTGhQN0JyV2s1NjBQT2RyVHNicktmUjdMVVpteUJfZVAybFllLVM?oc=5" target="_blank" style="
-        font-size:1.05em;
-        font-weight:600;
-        color:#5c1f14;
-        text-decoration:none;
-      ">El Paso crime briefs: Burglary team strikes liquor store</a>
-<div style="margin-top:10px;">
-<span style="
-              font-size:0.7em;
-              background:#7a2e1d;
-              color:#fff3d6;
-              padding:4px 8px;
-              border-radius:6px;
-              margin-right:6px;
-            ">ElPaso</span>
-</div>
-</div>
-<div class="news-card" data-tags="ElPaso" style="
-        padding:16px;
-        border-radius:12px;
-        background:#fff3d6;
-        border:1px solid #e5e7eb;
-        position:relative;
-        transition: all 0.25s ease;
-      " onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.12)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
-<div style="position:absolute; top:10px; right:12px; font-size:0.75em; color:#888;">
 December 11, 2026
 </div>
 <div style="font-size:0.75em; font-weight:700; color:#7a2e1d; margin-bottom:6px;">
@@ -583,44 +507,6 @@ EL PASO TIMES
               border-radius:6px;
               margin-right:6px;
             ">ElPaso</span>
-</div>
-</div>
-<div class="news-card" data-tags="DWI,Arrest" style="
-        padding:16px;
-        border-radius:12px;
-        background:#fff3d6;
-        border:1px solid #e5e7eb;
-        position:relative;
-        transition: all 0.25s ease;
-      " onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.12)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
-<div style="position:absolute; top:10px; right:12px; font-size:0.75em; color:#888;">
-December 04, 2026
-</div>
-<div style="font-size:0.75em; font-weight:700; color:#7a2e1d; margin-bottom:6px;">
-KTSM 9 NEWS
-</div>
-<a href="https://news.google.com/rss/articles/CBMikAFBVV95cUxOOXdoeEJ0QTBzeE1WajR6NHY2WGZlY3ZRUTZlQVJMZ0poWGt0QWZBY2RMMndrNEZSMmpJZDV6bm1Qdjd0LXM1XzBKN20yN256SmI1bXh0c1NLSnlmZGtGbXNIOFlTX3NZUkc0ZDlZSm9Zb2ZfSEh4dkJqOXpIYUdva1paMU5LcEtsU1RsWGtvTErSAZYBQVVfeXFMTnM2cm9Wd3NoQUl4RmVzMERVNDBsT3RtT2hfckRWbHk2OEtnNWppVmpLS0tmS0ZjTnZ4TjAyMUs1ZjcybERxbFNrWDU1WkVFZ2NXbFk1Mi16U0g4Q3hPRXA3RXdzcVV3Uk5KX3ZkUjktby1wbVFES1dwZ3AzSUFCMWhuUWpodWFQbDhiVkNaUEJPMS1QT0dn?oc=5" target="_blank" style="
-        font-size:1.05em;
-        font-weight:600;
-        color:#5c1f14;
-        text-decoration:none;
-      ">Man arrested for drunk driving in Horizon City</a>
-<div style="margin-top:10px;">
-<span style="
-              font-size:0.7em;
-              background:#7a2e1d;
-              color:#fff3d6;
-              padding:4px 8px;
-              border-radius:6px;
-              margin-right:6px;
-            ">DWI</span><span style="
-              font-size:0.7em;
-              background:#7a2e1d;
-              color:#fff3d6;
-              padding:4px 8px;
-              border-radius:6px;
-              margin-right:6px;
-            ">Arrest</span>
 </div>
 </div>
 <div class="news-card" data-tags="ElPaso" style="
@@ -797,6 +683,51 @@ KFOX
               border-radius:6px;
               margin-right:6px;
             ">DWI</span><span style="
+              font-size:0.7em;
+              background:#7a2e1d;
+              color:#fff3d6;
+              padding:4px 8px;
+              border-radius:6px;
+              margin-right:6px;
+            ">ElPaso</span>
+</div>
+</div>
+<div class="news-card" data-tags="DWI,Arrest,ElPaso" style="
+        padding:16px;
+        border-radius:12px;
+        background:#fff3d6;
+        border:1px solid #e5e7eb;
+        position:relative;
+        transition: all 0.25s ease;
+      " onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.12)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+<div style="position:absolute; top:10px; right:12px; font-size:0.75em; color:#888;">
+December 01, 2026
+</div>
+<div style="font-size:0.75em; font-weight:700; color:#7a2e1d; margin-bottom:6px;">
+KFOX
+</div>
+<a href="https://news.google.com/rss/articles/CBMirgFBVV95cUxOMFJFNnVaak81U3ZnNm1pQzk2ZkIwSWN5cFFEUm9zZWEzLUNjWG04TEpYcVRGNThYSFVnVzVLeHhyVmdkYmNsNEwtZzQ3QW96NzJaeUlnNUd4NUw4elI5RldsQUd6akxxR3A2ZE5VRXlDNGZ0eFN1c0VlaTU1OHRMNzdldFJEVkszOWVUYWc3RHBralI3ekVtbVBJMUdTUTFTZmQ3R1BMckI5akpXbXc?oc=5" target="_blank" style="
+        font-size:1.05em;
+        font-weight:600;
+        color:#5c1f14;
+        text-decoration:none;
+      ">This is ‘NOT a game of tag’: El Paso DWI suspect runs to ‘home base’ to avoid arrest</a>
+<div style="margin-top:10px;">
+<span style="
+              font-size:0.7em;
+              background:#7a2e1d;
+              color:#fff3d6;
+              padding:4px 8px;
+              border-radius:6px;
+              margin-right:6px;
+            ">DWI</span><span style="
+              font-size:0.7em;
+              background:#7a2e1d;
+              color:#fff3d6;
+              padding:4px 8px;
+              border-radius:6px;
+              margin-right:6px;
+            ">Arrest</span><span style="
               font-size:0.7em;
               background:#7a2e1d;
               color:#fff3d6;
@@ -1771,6 +1702,51 @@ EL PASO TIMES
             ">ElPaso</span>
 </div>
 </div>
+<div class="news-card" data-tags="DWI,Arrest,ElPaso" style="
+        padding:16px;
+        border-radius:12px;
+        background:#fff3d6;
+        border:1px solid #e5e7eb;
+        position:relative;
+        transition: all 0.25s ease;
+      " onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.12)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+<div style="position:absolute; top:10px; right:12px; font-size:0.75em; color:#888;">
+November 18, 2026
+</div>
+<div style="font-size:0.75em; font-weight:700; color:#7a2e1d; margin-bottom:6px;">
+KVIA
+</div>
+<a href="https://news.google.com/rss/articles/CBMinAFBVV95cUxNd3g2TDB0aDQ4U3BqZjZ0UE9YM0czYW02a3ZGR1JSNS1kcGJxOVB4TzYzS21NSlNNYkRkdHBZdXFLRm9KNXBTUktLMUNGRVZ1QlVCMG9KU3pyOVV3RGR2UElEU3duQkJfZUt4ek5JNEhBV0wwYkotVkZ2eXVBSXJpaHNrclpLSW1BaE5JVThfaHVadlBRNHlqanY2YVA?oc=5" target="_blank" style="
+        font-size:1.05em;
+        font-weight:600;
+        color:#5c1f14;
+        text-decoration:none;
+      ">El Paso sheriff’s ‘Blackout Wednesday’ operation leads to 26 DWI arrests</a>
+<div style="margin-top:10px;">
+<span style="
+              font-size:0.7em;
+              background:#7a2e1d;
+              color:#fff3d6;
+              padding:4px 8px;
+              border-radius:6px;
+              margin-right:6px;
+            ">DWI</span><span style="
+              font-size:0.7em;
+              background:#7a2e1d;
+              color:#fff3d6;
+              padding:4px 8px;
+              border-radius:6px;
+              margin-right:6px;
+            ">Arrest</span><span style="
+              font-size:0.7em;
+              background:#7a2e1d;
+              color:#fff3d6;
+              padding:4px 8px;
+              border-radius:6px;
+              margin-right:6px;
+            ">ElPaso</span>
+</div>
+</div>
 <div class="news-card" data-tags="DWI,Crash,ElPaso" style="
         padding:16px;
         border-radius:12px;
@@ -1861,6 +1837,51 @@ KFOX
             ">ElPaso</span>
 </div>
 </div>
+<div class="news-card" data-tags="DWI,Crash,ElPaso" style="
+        padding:16px;
+        border-radius:12px;
+        background:#fff3d6;
+        border:1px solid #e5e7eb;
+        position:relative;
+        transition: all 0.25s ease;
+      " onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.12)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+<div style="position:absolute; top:10px; right:12px; font-size:0.75em; color:#888;">
+November 16, 2026
+</div>
+<div style="font-size:0.75em; font-weight:700; color:#7a2e1d; margin-bottom:6px;">
+KDBC
+</div>
+<a href="https://news.google.com/rss/articles/CBMi3AFBVV95cUxQRE5fUldUMmNGV0YzbWcyVG9kNmp0bi11eWlBZlh1N1E2aVprbTdiOVFmelZfbHhJM05uWU1SMjlCS29NazI5MlJacEs2Zm4xTFc3a0ZmMDllOTlhWDA1Qk14dkNQSFp4MkNJVlN5LVN1blJ6WlJjQ0NRNTJvanVDREI3UVA5NU55WE5EYU5sT3U0TTJSOFhQY1c1b0VmSllSYTZZUlJIVlNBVFpPWHBXdWk5aWVIcUxISU9sbU15TTQ2S0dLNFBPYmlDRWZGTmdmMUZiWmJpaXBvYTd4?oc=5" target="_blank" style="
+        font-size:1.05em;
+        font-weight:600;
+        color:#5c1f14;
+        text-decoration:none;
+      ">Red-light DWI crash in Far East El Paso: driver sentenced to 20 years for 2023 death</a>
+<div style="margin-top:10px;">
+<span style="
+              font-size:0.7em;
+              background:#7a2e1d;
+              color:#fff3d6;
+              padding:4px 8px;
+              border-radius:6px;
+              margin-right:6px;
+            ">DWI</span><span style="
+              font-size:0.7em;
+              background:#7a2e1d;
+              color:#fff3d6;
+              padding:4px 8px;
+              border-radius:6px;
+              margin-right:6px;
+            ">Crash</span><span style="
+              font-size:0.7em;
+              background:#7a2e1d;
+              color:#fff3d6;
+              padding:4px 8px;
+              border-radius:6px;
+              margin-right:6px;
+            ">ElPaso</span>
+</div>
+</div>
 <div class="news-card" data-tags="Crash,Fatality,ElPaso" style="
         padding:16px;
         border-radius:12px;
@@ -1897,51 +1918,6 @@ EL PASO TIMES
               border-radius:6px;
               margin-right:6px;
             ">Fatality</span><span style="
-              font-size:0.7em;
-              background:#7a2e1d;
-              color:#fff3d6;
-              padding:4px 8px;
-              border-radius:6px;
-              margin-right:6px;
-            ">ElPaso</span>
-</div>
-</div>
-<div class="news-card" data-tags="DWI,Crash,ElPaso" style="
-        padding:16px;
-        border-radius:12px;
-        background:#fff3d6;
-        border:1px solid #e5e7eb;
-        position:relative;
-        transition: all 0.25s ease;
-      " onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.12)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
-<div style="position:absolute; top:10px; right:12px; font-size:0.75em; color:#888;">
-November 16, 2026
-</div>
-<div style="font-size:0.75em; font-weight:700; color:#7a2e1d; margin-bottom:6px;">
-KDBC
-</div>
-<a href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxOaUFpVmJBXzluM2NVMW52cGhMYjlaTjZqVXpFN2hJUU9ndWt1Q3haUUIydl9oUF9YWUt3Y2xGMm54RWlQRkRwZEplZUJQdkhTZEo4eThhajAtRE9pWWJOekFlSnpYdkNKQXRxWHRFbVlKbV94SzVnZlNYQS1OM2o4aEJROENEd1d3RDNuaXRXYURDQzdwaExBSDFQbUFmRVdYWXBQcl9ZNTRYajB1X0xFcFJNVVlNcUNRRW5LTmtidjFsdw?oc=5" target="_blank" style="
-        font-size:1.05em;
-        font-weight:600;
-        color:#5c1f14;
-        text-decoration:none;
-      ">El Paso woman gets 8 years after pleading guilty in I-10 wrong-way DWI crash death</a>
-<div style="margin-top:10px;">
-<span style="
-              font-size:0.7em;
-              background:#7a2e1d;
-              color:#fff3d6;
-              padding:4px 8px;
-              border-radius:6px;
-              margin-right:6px;
-            ">DWI</span><span style="
-              font-size:0.7em;
-              background:#7a2e1d;
-              color:#fff3d6;
-              padding:4px 8px;
-              border-radius:6px;
-              margin-right:6px;
-            ">Crash</span><span style="
               font-size:0.7em;
               background:#7a2e1d;
               color:#fff3d6;
@@ -2725,6 +2701,51 @@ ALAMOGORDO NEWS
             ">ElPaso</span>
 </div>
 </div>
+<div class="news-card" data-tags="DWI,Crash,Arrest" style="
+        padding:16px;
+        border-radius:12px;
+        background:#fff3d6;
+        border:1px solid #e5e7eb;
+        position:relative;
+        transition: all 0.25s ease;
+      " onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.12)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+<div style="position:absolute; top:10px; right:12px; font-size:0.75em; color:#888;">
+September 21, 2026
+</div>
+<div style="font-size:0.75em; font-weight:700; color:#7a2e1d; margin-bottom:6px;">
+KFOX
+</div>
+<a href="https://news.google.com/rss/articles/CBMisgFBVV95cUxOeDNPa0JJVjdsRVJBYkFhOHNrVURnVDVmbzVKS3FaNGZfckdSYmJPdnJtYWh2bHVEMkNzMGZtUG91RjMtNTRoVV9rU3lhRXNIN0VmS1JIM0h3YUFsckJaMXNtbnA2cUxYU1FjT05kR1U1VnFZdFRmUUpDUThHMURxVjZMd0ZsQ1pCampPTlVUVWxRQ0xwak1vVGJnWUppV2FoVUo4WldlTHc5ZmdQWldSU253?oc=5" target="_blank" style="
+        font-size:1.05em;
+        font-weight:600;
+        color:#5c1f14;
+        text-decoration:none;
+      ">Deputies arrest 21-year-old on DWI after rollover crash on Peyton Road near Sparks</a>
+<div style="margin-top:10px;">
+<span style="
+              font-size:0.7em;
+              background:#7a2e1d;
+              color:#fff3d6;
+              padding:4px 8px;
+              border-radius:6px;
+              margin-right:6px;
+            ">DWI</span><span style="
+              font-size:0.7em;
+              background:#7a2e1d;
+              color:#fff3d6;
+              padding:4px 8px;
+              border-radius:6px;
+              margin-right:6px;
+            ">Crash</span><span style="
+              font-size:0.7em;
+              background:#7a2e1d;
+              color:#fff3d6;
+              padding:4px 8px;
+              border-radius:6px;
+              margin-right:6px;
+            ">Arrest</span>
+</div>
+</div>
 <div class="news-card" data-tags="DWI,Arrest" style="
         padding:16px;
         border-radius:12px;
@@ -2892,6 +2913,65 @@ EL PASO TIMES
               border-radius:6px;
               margin-right:6px;
             ">DWI</span><span style="
+              font-size:0.7em;
+              background:#7a2e1d;
+              color:#fff3d6;
+              padding:4px 8px;
+              border-radius:6px;
+              margin-right:6px;
+            ">Enforcement</span><span style="
+              font-size:0.7em;
+              background:#7a2e1d;
+              color:#fff3d6;
+              padding:4px 8px;
+              border-radius:6px;
+              margin-right:6px;
+            ">ElPaso</span>
+</div>
+</div>
+<div class="news-card" data-tags="DWI,Policy,Arrest,Enforcement,ElPaso" style="
+        padding:16px;
+        border-radius:12px;
+        background:#fff3d6;
+        border:1px solid #e5e7eb;
+        position:relative;
+        transition: all 0.25s ease;
+      " onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.12)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+<div style="position:absolute; top:10px; right:12px; font-size:0.75em; color:#888;">
+September 09, 2026
+</div>
+<div style="font-size:0.75em; font-weight:700; color:#7a2e1d; margin-bottom:6px;">
+KFOX
+</div>
+<a href="https://news.google.com/rss/articles/CBMipwFBVV95cUxPczd4Z09taTZOVlFCM3NwYWtKLTZPaVNURFI1WGJGamg5cjhwX043SzhESURzSmNGaVNSSXBHNkxHWU5hM2RURmU3ekpVc0FtaEUwRHBKMWg1VUtKTTExRFA5bDhBeTNyREpwamdtVWFpRXIxSTdxMVVCY3E4TzA1WUpVeFZfSmhBVGIzQTdlbUplWnIxemFEdDFpeGZtWUEtb3lDUEFNdw?oc=5" target="_blank" style="
+        font-size:1.05em;
+        font-weight:600;
+        color:#5c1f14;
+        text-decoration:none;
+      ">El Paso’s Labor Day DWI crackdown: 3 law enforcement agencies, 53 DWI arrests</a>
+<div style="margin-top:10px;">
+<span style="
+              font-size:0.7em;
+              background:#7a2e1d;
+              color:#fff3d6;
+              padding:4px 8px;
+              border-radius:6px;
+              margin-right:6px;
+            ">DWI</span><span style="
+              font-size:0.7em;
+              background:#7a2e1d;
+              color:#fff3d6;
+              padding:4px 8px;
+              border-radius:6px;
+              margin-right:6px;
+            ">Policy</span><span style="
+              font-size:0.7em;
+              background:#7a2e1d;
+              color:#fff3d6;
+              padding:4px 8px;
+              border-radius:6px;
+              margin-right:6px;
+            ">Arrest</span><span style="
               font-size:0.7em;
               background:#7a2e1d;
               color:#fff3d6;
@@ -3131,6 +3211,37 @@ EL DIARIO
               border-radius:6px;
               margin-right:6px;
             ">Arrest</span>
+</div>
+</div>
+<div class="news-card" data-tags="ElPaso" style="
+        padding:16px;
+        border-radius:12px;
+        background:#fff3d6;
+        border:1px solid #e5e7eb;
+        position:relative;
+        transition: all 0.25s ease;
+      " onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.12)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+<div style="position:absolute; top:10px; right:12px; font-size:0.75em; color:#888;">
+September 04, 2026
+</div>
+<div style="font-size:0.75em; font-weight:700; color:#7a2e1d; margin-bottom:6px;">
+NET NOTICIAS
+</div>
+<a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxNTWxBbmRhZmJGLUdBaFJaMmlDRy1KajhOQ2pjbkZvWl91NC0xeWsyUmZnUzhNU0xRcHR6NEdOOGlGLU5XZ1ktQm44Mi1zb0F6cUdrN1c1RU10WFRSZWg2dnI4ZVVvRXIzS09XdVM4UWxnQ19faDRRQWxmMVRFbng3dkJ0LTdKS05hMUV1TloxVTRPUVBvbEVzV0VHRDBJRzR1WFZlRWlyNjlpZFE?oc=5" target="_blank" style="
+        font-size:1.05em;
+        font-weight:600;
+        color:#5c1f14;
+        text-decoration:none;
+      ">Estrella de El Paso iluminará por conciertos de Karol G</a>
+<div style="margin-top:10px;">
+<span style="
+              font-size:0.7em;
+              background:#7a2e1d;
+              color:#fff3d6;
+              padding:4px 8px;
+              border-radius:6px;
+              margin-right:6px;
+            ">ElPaso</span>
 </div>
 </div>
 <div class="news-card" data-tags="DWI,Traffic,Police,ElPaso" style="
@@ -3486,6 +3597,37 @@ EL PASO TIMES
             ">ElPaso</span>
 </div>
 </div>
+<div class="news-card" data-tags="ElPaso" style="
+        padding:16px;
+        border-radius:12px;
+        background:#fff3d6;
+        border:1px solid #e5e7eb;
+        position:relative;
+        transition: all 0.25s ease;
+      " onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.12)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+<div style="position:absolute; top:10px; right:12px; font-size:0.75em; color:#888;">
+August 24, 2026
+</div>
+<div style="font-size:0.75em; font-weight:700; color:#7a2e1d; margin-bottom:6px;">
+NETNOTICIAS
+</div>
+<a href="https://news.google.com/rss/articles/CBMijgFBVV95cUxNVHNRWUxyLU5ETlZGWVgyc1didlR4aUg3aEpONENBYVlYYlFGRmZ2RnhzMFV1NnFWblFobWlFUHlVSnc1NlFGREVaTGpqNjRXQ1lsc1ZpYzFRWVFtSWNybkxiZ0UtZFhtZWhyY0VpVG1ZbFJrSUtKQUhCQ2xRUHBhUmRiMDV4Zi1jNi1fWU9R?oc=5" target="_blank" style="
+        font-size:1.05em;
+        font-weight:600;
+        color:#5c1f14;
+        text-decoration:none;
+      ">TxDOT fija límite de 45 mph en noreste de El Paso</a>
+<div style="margin-top:10px;">
+<span style="
+              font-size:0.7em;
+              background:#7a2e1d;
+              color:#fff3d6;
+              padding:4px 8px;
+              border-radius:6px;
+              margin-right:6px;
+            ">ElPaso</span>
+</div>
+</div>
 <div class="news-card" data-tags="DWI,Crash,Arrest" style="
         padding:16px;
         border-radius:12px;
@@ -3756,58 +3898,6 @@ EL PASO COUNTY SHERIFF’S OFFICE
             ">ElPaso</span>
 </div>
 </div>
-<div class="news-card" data-tags="DWI,Crash,Arrest,ElPaso" style="
-        padding:16px;
-        border-radius:12px;
-        background:#fff3d6;
-        border:1px solid #e5e7eb;
-        position:relative;
-        transition: all 0.25s ease;
-      " onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.12)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
-<div style="position:absolute; top:10px; right:12px; font-size:0.75em; color:#888;">
-August 17, 2026
-</div>
-<div style="font-size:0.75em; font-weight:700; color:#7a2e1d; margin-bottom:6px;">
-KDBC
-</div>
-<a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxPVERES3pEajJ5SUNMTng4SERFdFlqamFRWk5pQnJ2QTZBaG5zQ1R5S21zSkVFdFd2Yzl5SnN2Tk1RUHFGWTlCQmpQZk93MC1pLW1IUXR5Sk55VkNYd1dfVTZNODJmMnp6LV95eUhUUnUtRlJXRlRIblA4QkRrTEtwanRMR2VUZi1ZT2E4cVJZQm15VlZyUXdTc09zWkRFbW52MkV0ZE1IdW5oaVpyNGtRTVg1ODNMS18wQ1E?oc=5" target="_blank" style="
-        font-size:1.05em;
-        font-weight:600;
-        color:#5c1f14;
-        text-decoration:none;
-      ">Passenger killed in northeast El Paso crash; 18-year-old driver charged with DWI</a>
-<div style="margin-top:10px;">
-<span style="
-              font-size:0.7em;
-              background:#7a2e1d;
-              color:#fff3d6;
-              padding:4px 8px;
-              border-radius:6px;
-              margin-right:6px;
-            ">DWI</span><span style="
-              font-size:0.7em;
-              background:#7a2e1d;
-              color:#fff3d6;
-              padding:4px 8px;
-              border-radius:6px;
-              margin-right:6px;
-            ">Crash</span><span style="
-              font-size:0.7em;
-              background:#7a2e1d;
-              color:#fff3d6;
-              padding:4px 8px;
-              border-radius:6px;
-              margin-right:6px;
-            ">Arrest</span><span style="
-              font-size:0.7em;
-              background:#7a2e1d;
-              color:#fff3d6;
-              padding:4px 8px;
-              border-radius:6px;
-              margin-right:6px;
-            ">ElPaso</span>
-</div>
-</div>
 <div class="news-card" data-tags="DWI,ElPaso" style="
         padding:16px;
         border-radius:12px;
@@ -3846,7 +3936,7 @@ EL PASO TIMES
             ">ElPaso</span>
 </div>
 </div>
-<div class="news-card" data-tags="Crash,Arrest,ElPaso" style="
+<div class="news-card" data-tags="DWI,Crash,Arrest,ElPaso" style="
         padding:16px;
         border-radius:12px;
         background:#fff3d6;
@@ -3858,16 +3948,23 @@ EL PASO TIMES
 August 17, 2026
 </div>
 <div style="font-size:0.75em; font-weight:700; color:#7a2e1d; margin-bottom:6px;">
-EL PASO TIMES
+KDBC
 </div>
-<a href="https://news.google.com/rss/articles/CBMi-AFBVV95cUxPdDRHdXNjOU9YLWR0MXBMNU1vWVZaSWJqekl4UXFHajltTm8xRV9UQWJTbTVGMEk1VTNmQkdtV2FfbDlEYVg2TFEyaFBLaW8tbWZuUzNrTjhZbzBrTGRxejFqVXhzWm5pMWdPel90OGo5aFZzMXZOQzdXQTNJVG9jcl9FX0RRTTlFZGlYSTRGZkdabnVKNUdkQ0FtYmtUUm9ZYURRZUR5UHZVZGJfZFlMbU5HTmF0VG8zay1PdmdQU0VtdUlsTnJUd1B6NWEzQlJBMEJLQTZXX0RLSmdZNWE4dXVRZDdTbzBVd3YyUFh2NDk2Skx6ek5oeQ?oc=5" target="_blank" style="
+<a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxPVERES3pEajJ5SUNMTng4SERFdFlqamFRWk5pQnJ2QTZBaG5zQ1R5S21zSkVFdFd2Yzl5SnN2Tk1RUHFGWTlCQmpQZk93MC1pLW1IUXR5Sk55VkNYd1dfVTZNODJmMnp6LV95eUhUUnUtRlJXRlRIblA4QkRrTEtwanRMR2VUZi1ZT2E4cVJZQm15VlZyUXdTc09zWkRFbW52MkV0ZE1IdW5oaVpyNGtRTVg1ODNMS18wQ1E?oc=5" target="_blank" style="
         font-size:1.05em;
         font-weight:600;
         color:#5c1f14;
         text-decoration:none;
-      ">Teen arrested on manslaughter charge in crash near Cassidy Gate</a>
+      ">Passenger killed in northeast El Paso crash; 18-year-old driver charged with DWI</a>
 <div style="margin-top:10px;">
 <span style="
+              font-size:0.7em;
+              background:#7a2e1d;
+              color:#fff3d6;
+              padding:4px 8px;
+              border-radius:6px;
+              margin-right:6px;
+            ">DWI</span><span style="
               font-size:0.7em;
               background:#7a2e1d;
               color:#fff3d6;
@@ -4026,44 +4123,6 @@ NOTICIASELPASO.COM
             ">Fatality</span>
 </div>
 </div>
-<div class="news-card" data-tags="DWI,ElPaso" style="
-        padding:16px;
-        border-radius:12px;
-        background:#fff3d6;
-        border:1px solid #e5e7eb;
-        position:relative;
-        transition: all 0.25s ease;
-      " onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.12)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
-<div style="position:absolute; top:10px; right:12px; font-size:0.75em; color:#888;">
-August 10, 2026
-</div>
-<div style="font-size:0.75em; font-weight:700; color:#7a2e1d; margin-bottom:6px;">
-EL PASO TIMES
-</div>
-<a href="https://news.google.com/rss/articles/CBMi6gFBVV95cUxQeWpVSVRmbGFyeW4tVURtZF9yQ2V5amtoU3Z2Q1NXYzliQzhtcF9kVEw3Rk9TeV8yVnlHR0ZvT3VEaUpwNlR5ckg2enA3d3BsR0hNVE9GdW1SVHN2bHh1a3NLNExrTGpIV1ZVOUtmMjRTQmpCd2k3enctY1ZtYnpDbHF5TmhEa0NMU3dMN1ZjNDN1Y0tqb2MtTklmZGJzbXlhUGREeVN3YnBFZUNfY2FOVVZZUHRCVUhEZXNPRXZGM256SER2YWFJWXpUR1M5Yk9kbE5yZ1JWbElKTjAzZy1FNTd3MjRYR1VPbnc?oc=5" target="_blank" style="
-        font-size:1.05em;
-        font-weight:600;
-        color:#5c1f14;
-        text-decoration:none;
-      ">DWI suspect hits 2 pedestrians outside San Lorenzo Fiesta</a>
-<div style="margin-top:10px;">
-<span style="
-              font-size:0.7em;
-              background:#7a2e1d;
-              color:#fff3d6;
-              padding:4px 8px;
-              border-radius:6px;
-              margin-right:6px;
-            ">DWI</span><span style="
-              font-size:0.7em;
-              background:#7a2e1d;
-              color:#fff3d6;
-              padding:4px 8px;
-              border-radius:6px;
-              margin-right:6px;
-            ">ElPaso</span>
-</div>
-</div>
 <div class="news-card" data-tags="DWI,Arrest,ElPaso" style="
         padding:16px;
         border-radius:12px;
@@ -4129,6 +4188,51 @@ KKTV
         color:#5c1f14;
         text-decoration:none;
       ">El Paso County sheriff’s deputy discharged following DUI charges</a>
+<div style="margin-top:10px;">
+<span style="
+              font-size:0.7em;
+              background:#7a2e1d;
+              color:#fff3d6;
+              padding:4px 8px;
+              border-radius:6px;
+              margin-right:6px;
+            ">DWI</span><span style="
+              font-size:0.7em;
+              background:#7a2e1d;
+              color:#fff3d6;
+              padding:4px 8px;
+              border-radius:6px;
+              margin-right:6px;
+            ">Arrest</span><span style="
+              font-size:0.7em;
+              background:#7a2e1d;
+              color:#fff3d6;
+              padding:4px 8px;
+              border-radius:6px;
+              margin-right:6px;
+            ">ElPaso</span>
+</div>
+</div>
+<div class="news-card" data-tags="DWI,Arrest,ElPaso" style="
+        padding:16px;
+        border-radius:12px;
+        background:#fff3d6;
+        border:1px solid #e5e7eb;
+        position:relative;
+        transition: all 0.25s ease;
+      " onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.12)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+<div style="position:absolute; top:10px; right:12px; font-size:0.75em; color:#888;">
+July 22, 2026
+</div>
+<div style="font-size:0.75em; font-weight:700; color:#7a2e1d; margin-bottom:6px;">
+KOAA NEWS 5
+</div>
+<a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxQNlkwbW1IMkhNRnlRQVF5RVJGTkNnWThyVU9ISU5aVEtyWktsT2RBUklaeFpyVjl0RmU5MkpST0ZRc19mZk9lc2lPRDFuXzduSUR4UXFiZklCMnhVOU9IOTRLdi10UFhmX1I0ZWFDYmdTeWRHVFJocDhTMWhmREdJblR4VmQ5MlI4ZG9seW1zM2pSekpZMWdqdkstcm12OURvSk10b2h3?oc=5" target="_blank" style="
+        font-size:1.05em;
+        font-weight:600;
+        color:#5c1f14;
+        text-decoration:none;
+      ">El Paso County Sheriff’s Deputy arrested for DUI</a>
 <div style="margin-top:10px;">
 <span style="
               font-size:0.7em;
@@ -5008,82 +5112,6 @@ KFOX
             ">ElPaso</span>
 </div>
 </div>
-<div class="news-card" data-tags="DWI,ElPaso" style="
-        padding:16px;
-        border-radius:12px;
-        background:#fff3d6;
-        border:1px solid #e5e7eb;
-        position:relative;
-        transition: all 0.25s ease;
-      " onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.12)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
-<div style="position:absolute; top:10px; right:12px; font-size:0.75em; color:#888;">
-May 05, 2026
-</div>
-<div style="font-size:0.75em; font-weight:700; color:#7a2e1d; margin-bottom:6px;">
-TELEMUNDO EL PASO
-</div>
-<a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxPNzA1TlItVENxbHFJd1I2WnY0SnVxYVljaWlQUVJCWXBEX2Zmc2wzSWtjZVcwcWpybUNPZGZHN3NRTGJLVUdPNExFME4yVGVyOUx4UndldGpham5xaGhNWjQwRWRwQ0RrR0ppOXZLOEJYZjJfdy16M1lBaEJOODB0R1kzRkM3cGNiVjJpUWQ3YndKaDhEUjNZTTNhcndBd3hsYWpnOTBRUWdJd9IBsgFBVV95cUxQbG5rZl9YVldNQUpMX1BTdFZDUTh1V2Vrcjk2QzR1T09GSXNjek1xTFRWQlhaRlAtbHlGQ0ZxbVJqY0UwcFR6dTZyUG1CR0ZlbF90WGZ5LXUyM1BQRXhxR3ZmSEtGVUdESEFjYkNOVEJ4eENoZGZ3S1NCTWlXZmtub2diZVN3VDlzRGhlMlNsdWV3SUxZbFNHZlBYQVZOc0RwM0NLd0lzMzUzcURrdXBVNUZ3?oc=5" target="_blank" style="
-        font-size:1.05em;
-        font-weight:600;
-        color:#5c1f14;
-        text-decoration:none;
-      ">Detienen a mujer con historial de DWI en El Paso</a>
-<div style="margin-top:10px;">
-<span style="
-              font-size:0.7em;
-              background:#7a2e1d;
-              color:#fff3d6;
-              padding:4px 8px;
-              border-radius:6px;
-              margin-right:6px;
-            ">DWI</span><span style="
-              font-size:0.7em;
-              background:#7a2e1d;
-              color:#fff3d6;
-              padding:4px 8px;
-              border-radius:6px;
-              margin-right:6px;
-            ">ElPaso</span>
-</div>
-</div>
-<div class="news-card" data-tags="DWI,ElPaso" style="
-        padding:16px;
-        border-radius:12px;
-        background:#fff3d6;
-        border:1px solid #e5e7eb;
-        position:relative;
-        transition: all 0.25s ease;
-      " onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.12)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
-<div style="position:absolute; top:10px; right:12px; font-size:0.75em; color:#888;">
-May 05, 2026
-</div>
-<div style="font-size:0.75em; font-weight:700; color:#7a2e1d; margin-bottom:6px;">
-TELEMUNDO EL PASO
-</div>
-<a href="https://news.google.com/rss/articles/CBMirgFBVV95cUxOVWlqbXY5TWpmcktycDJqSk9qUWZzSktIbGhnajhDRnFOa1VXNXFCbGhtY1RtcDZ0NjZxcUU5d3JGMlo4aGZqNGdIU2lIZmpibHpuUDl4MVlOWi1wbzFRRlBHeFFjWU1TODFITGRYODI5XzFCcnd0bVN3QS0ycUNmMXlFeVZ4MVpvTDBRRU40U1MyS0FRWTl0elpDbUhXMUdIUWxmQ05ScDFWdG1pNWfSAbYBQVVfeXFMUDRSQnJoRlhrUmY3ZXVfcl90dW9aV3psb1B1MDVCb2xxRUtVejlMS29PN3NWcksteHdHaWllZGpPMU13UHBpOGJjNkdaWkUxTXk1M1FUVDB3OVN2WWd6dnZzdlBFYkUwSGN2bUxSNzZ1czI3X2UyQ3dtZnZ1UXFOdHplOVg2dUVJbF95eG41bjBaS3Y3RkVLZFZFZGlnMkoxVFJtOHc2Rmlfb3RfbXZuc3A3UzVtQXc?oc=5" target="_blank" style="
-        font-size:1.05em;
-        font-weight:600;
-        color:#5c1f14;
-        text-decoration:none;
-      ">Detienen a directora de IDEA Edgemere por DWI</a>
-<div style="margin-top:10px;">
-<span style="
-              font-size:0.7em;
-              background:#7a2e1d;
-              color:#fff3d6;
-              padding:4px 8px;
-              border-radius:6px;
-              margin-right:6px;
-            ">DWI</span><span style="
-              font-size:0.7em;
-              background:#7a2e1d;
-              color:#fff3d6;
-              padding:4px 8px;
-              border-radius:6px;
-              margin-right:6px;
-            ">ElPaso</span>
-</div>
-</div>
 <div class="news-card" data-tags="DWI,Arrest,Traffic,ElPaso" style="
         padding:16px;
         border-radius:12px;
@@ -5418,44 +5446,6 @@ KFOX
               border-radius:6px;
               margin-right:6px;
             ">ElPaso</span>
-</div>
-</div>
-<div class="news-card" data-tags="DWI,Arrest" style="
-        padding:16px;
-        border-radius:12px;
-        background:#fff3d6;
-        border:1px solid #e5e7eb;
-        position:relative;
-        transition: all 0.25s ease;
-      " onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.12)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
-<div style="position:absolute; top:10px; right:12px; font-size:0.75em; color:#888;">
-April 22, 2026
-</div>
-<div style="font-size:0.75em; font-weight:700; color:#7a2e1d; margin-bottom:6px;">
-KTSM 9 NEWS
-</div>
-<a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxOM0RIV2hIUTBkMzhPQ2trRXdrQlYyYmpPZmZNYXVsQXdpUzNJX090amdZTC1hNmxreUV4NWNmUy1QZkdxdVZJenpqbS1kdi1QR3Nhb3djQ1I3U2ZadU1ZdW9zWktVQmhjSm8yc0FQRjZucHU1VjQxdDc4Mkk2QkJiNGktekhJQkliM1hIWlRvSEtyaHNG0gGaAUFVX3lxTFBPUDhxLXlScUJ0NDBlNll3LVpWNUw2UHFvSGRxczdUanV3bmxfZHpkamF4ZE5WVHZ3VmJEZ2FPVDJTaS12Qy0wd2Iwa2RCeWpiWWtFSlpCS045bTdWSVU1cGFleFlnYWhxLTdNTVh6WnRTaDBDcmkxeEdMYnk3M0FoZ0JUa0ZPOFE4SHNZcnhqVGJpckJVbmIxVnc?oc=5" target="_blank" style="
-        font-size:1.05em;
-        font-weight:600;
-        color:#5c1f14;
-        text-decoration:none;
-      ">Ex-EPPD officer ‘is a babysitter’ during DWI arrest</a>
-<div style="margin-top:10px;">
-<span style="
-              font-size:0.7em;
-              background:#7a2e1d;
-              color:#fff3d6;
-              padding:4px 8px;
-              border-radius:6px;
-              margin-right:6px;
-            ">DWI</span><span style="
-              font-size:0.7em;
-              background:#7a2e1d;
-              color:#fff3d6;
-              padding:4px 8px;
-              border-radius:6px;
-              margin-right:6px;
-            ">Arrest</span>
 </div>
 </div>
 <div class="news-card" data-tags="DWI,Arrest,ElPaso" style="
